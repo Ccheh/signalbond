@@ -51,6 +51,9 @@ The thesis is simple:
 - A fresh paid signal -> fresh trade -> Plinth-verified PnL loop remains the
   next milestone.
 
+The remaining human-side checklist is in
+[`docs/user-action-plan.md`](docs/user-action-plan.md).
+
 ## Lepton fit
 
 SignalBond is designed specifically for the Lepton Agents Hackathon brief:
