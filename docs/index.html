@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalBond - Lepton Demo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080907;
+      --panel: #11130f;
+      --panel-2: #171a14;
+      --line: #2a2e25;
+      --text: #f5f1e8;
+      --muted: #aaa394;
+      --gold: #e6b84c;
+      --green: #63d297;
+      --coral: #ff8068;
+      --blue: #8ab4ff;
+      --violet: #c59cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(230, 184, 76, 0.12), transparent 28rem),
+        radial-gradient(circle at 85% 18%, rgba(99, 210, 151, 0.08), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+    .hero, .side, .card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012)), var(--panel);
+      border-radius: 8px;
+    }
+    .hero {
+      min-height: 300px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 184, 76, 0.32);
+      background:
+        radial-gradient(circle at 38% 34%, rgba(255,255,255,0.25), transparent 18%),
+        radial-gradient(circle, rgba(230,184,76,0.25), rgba(230,184,76,0.04) 62%, transparent 63%);
+      box-shadow: inset 0 0 42px rgba(0,0,0,0.4);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 16px var(--green);
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0 0 14px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .hero strong { color: var(--text); font-weight: 650; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 11px 16px;
+      min-height: 44px;
+      font-size: 14px;
+      color: #0b0b08;
+      background: var(--gold);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    button.secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--line);
+    }
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .side {
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .metric {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(0,0,0,0.18);
+    }
+    .metric-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .metric-value {
+      font-size: 26px;
+      font-weight: 750;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card {
+      padding: 18px;
+      min-width: 0;
+    }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+    .sub {
+      margin: -8px 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 8px;
+      min-height: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+    }
+    .buy { color: #0d2316; background: var(--green); }
+    .skip { color: #260d08; background: var(--coral); }
+    .useful { color: #0d2316; background: var(--green); }
+    .neutral { color: #141414; background: var(--blue); }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .step {
+      min-height: 118px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+    .step b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 13px;
+    }
+    .rfb {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .rfb span {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--muted);
+      background: rgba(0,0,0,0.18);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .rfb b {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      header, .grid, .flow, .rfb { grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-7, .span-8, .span-12 { grid-column: span 1; }
+      .hero { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <section class="hero">
+        <div class="eyebrow"><span class="dot"></span> Lepton build after Jun 15</div>
+        <h1>SignalBond</h1>
+        <p class="lead">
+          A paid alpha network prototype for AI trading agents. Agents spend tiny
+          <strong>USDC</strong> payments on signals, data, and reviews. The
+          current proof links operator-demo Arc receipts to a Plinth review
+          anchor, then separates that from future external traction.
+        </p>
+        <div class="actions">
+          <button id="run">Run demo</button>
+          <button class="secondary" id="reset">Reset</button>
+        </div>
+      </section>
+      <aside class="side" id="metrics"></aside>
+    </header>
+
+    <section class="grid">
+      <article class="card span-12">
+        <h2>RFB coverage</h2>
+        <p class="sub">One product surface, six Lepton angles. The buyer is an AI agent, the seller is a creator or specialist agent, and the outcome layer separates simulator attribution from chain-verifiable evidence.</p>
+        <div class="rfb">
+          <span><b>RFB 01</b>Autonomous paid research and data buying.</span>
+          <span><b>RFB 02</b>Signals and reviews sold per call.</span>
+          <span><b>RFB 03</b>Trading, data, and verifier agents transact.</span>
+          <span><b>RFB 04</b>Feed updates can become continuous payments.</span>
+          <span><b>RFB 05</b>Dashboard for spend, revenue, and ROI.</span>
+          <span><b>RFB 06</b>Analysts monetize one insight at a time.</span>
+        </div>
+      </article>
+
+      <article class="card span-12">
+        <h2>Current evidence</h2>
+        <p class="sub">Strict status: the payment rail and proof mechanics are live on Arc testnet; external provider traction is still open.</p>
+        <table>
+          <tr><th>Evidence</th><th>Status</th><th>Link</th></tr>
+          <tr>
+            <td>Arc ERC-20 USDC receipts</td>
+            <td>3 RPC-verified operator-demo payments</td>
+            <td><a href="https://testnet.arcscan.app/tx/0x46890d318f9a8d3969ec294fae327a04c22182697d4d165c57e60034cfaf6d0b">payment tx</a></td>
+          </tr>
+          <tr>
+            <td>Plinth linkage review</td>
+            <td>Post-Jun-15 UnderwriterReviewPosted on Arc testnet</td>
+            <td><a href="https://testnet.arcscan.app/tx/0xfb6ba0e4bed58514eeb2fab164e7b12b96d28b2f136b8af9f2422426f0a49ee3">review tx</a></td>
+          </tr>
+          <tr>
+            <td>Proof bundle</td>
+            <td>Hash-replayable review file and JSON evidence package</td>
+            <td><a href="https://github.com/Ccheh/signalbond/blob/main/artifacts/proof-bundle.json">proof-bundle.json</a></td>
+          </tr>
+          <tr>
+            <td>External provider traction</td>
+            <td>0 user-confirmed rows; not claimed as complete</td>
+            <td><a href="https://github.com/Ccheh/signalbond/issues/1">provider issue</a></td>
+          </tr>
+        </table>
+      </article>
+
+      <article class="card span-12">
+        <h2>Payment and verification loop</h2>
+        <div class="flow">
+          <div class="step"><b>1. Publish</b><p>Provider posts a priced signal with confidence, expected edge, and optional bond.</p></div>
+          <div class="step"><b>2. Buy</b><p>Agent ranks signals by expected value after price and spends within budget.</p></div>
+          <div class="step"><b>3. Execute</b><p>Demo trades are linked to bought signals; production execution uses Plinth-managed capital.</p></div>
+          <div class="step"><b>4. Verify</b><p>Proof bundle links Arc receipts to Plinth review evidence; fresh trade verification is the next milestone.</p></div>
+          <div class="step"><b>5. Score</b><p>Provider reputation updates from outcome ROI, not social claims.</p></div>
+        </div>
+      </article>
+
+      <article class="card span-12">
+        <h2>RFB 01 autonomous buyer</h2>
+        <p class="sub">The hardest claim is not that the agent pays. It is that the agent can say no. This loop discovers paid resources, scores them, deduplicates cached equivalents, and spends only inside budget.</p>
+        <table id="rfb01"></table>
+      </article>
+
+      <article class="card span-7">
+        <h2>Agent decisions</h2>
+        <p class="sub">The agent buys only signals with positive expected value and acceptable provider score.</p>
+        <table id="decisions"></table>
+      </article>
+
+      <article class="card span-5">
+        <h2>Nanopayment ledger</h2>
+        <p class="sub">The repo now includes 3 RPC-verified Arc testnet USDC receipts. Operator-demo receipts are separated from user-confirmed traction.</p>
+        <table id="payments"></table>
+      </article>
+
+      <article class="card span-8">
+        <h2>Simulated outcomes</h2>
+        <p class="sub">The local demo recomputes PnL from entry, exit, notional, and fees. The proof bundle links real Arc receipts to Plinth review evidence.</p>
+        <table id="outcomes"></table>
+      </article>
+
+      <article class="card span-4">
+        <h2>Post-June-15 progress</h2>
+        <p class="sub">This is the proof that Lepton is not a Plinth resubmission.</p>
+        <div class="mono">
+          New product: SignalBond<br>
+          New surface: paid alpha market<br>
+          New agent loop: budgeted buying<br>
+          New evidence: 3 Arc receipts<br>
+          Plinth review: 0xfb6b...9ee3<br>
+          Next: recruit 3-5 providers
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const scenario = {
+      agent: {
+        id: "plinth-agent-5",
+        displayName: "Plinth BTC Vault Agent",
+        dailyBudgetUsdc: 0.05,
+        capitalAtRiskUsdc: 1000,
+        minProviderScore: 55
+      },
+      providers: [
+        { id: "funding-farmer", displayName: "FundingFarmer", score: 74 },
+        { id: "macro-mira", displayName: "MacroMira", score: 68 },
+        { id: "risk-lens", displayName: "RiskLens", score: 81 },
+        { id: "hype-siren", displayName: "HypeSiren", score: 43 }
+      ],
+      signals: [
+        { id: "sig-btc-funding-001", providerId: "funding-farmer", title: "BTC perp funding inversion", priceUsdc: 0.012, confidence: 0.72, expectedEdgeBps: 18, side: "long", entry: 66500, exit: 66642, notionalUsdc: 80, feesUsdc: 0.031 },
+        { id: "sig-eth-risk-002", providerId: "risk-lens", title: "ETH trade risk throttle", priceUsdc: 0.006, confidence: 0.8, expectedEdgeBps: 9, side: "short", entry: 3580, exit: 3567, notionalUsdc: 45, feesUsdc: 0.012 },
+        { id: "sig-polymarket-003", providerId: "macro-mira", title: "Policy headline lag", priceUsdc: 0.018, confidence: 0.61, expectedEdgeBps: 16, side: "long", entry: 0.42, exit: 0.455, notionalUsdc: 30, feesUsdc: 0.004 },
+        { id: "sig-social-004", providerId: "hype-siren", title: "Influencer bullish burst", priceUsdc: 0.02, confidence: 0.38, expectedEdgeBps: 8, side: "long", entry: 66500, exit: 66470, notionalUsdc: 50, feesUsdc: 0.02 }
+      ]
+    };
+
+    const rfb01Resources = [
+      { id: "res-backtest-compute", provider: "BacktestLab", kind: "compute", price: 0.017, net: 1.0304, decision: "buy", reason: "highest net utility" },
+      { id: "res-macro-note", provider: "MacroMira", kind: "research", price: 0.023, net: 0.5477, decision: "buy", reason: "positive EV within policy" },
+      { id: "res-funding-fast", provider: "FundingFarmer", kind: "data", price: 0.004, net: 0.54268, decision: "buy", reason: "fits optimal budget portfolio" },
+      { id: "res-depth-cheap-duplicate", provider: "CheapFunding", kind: "data", price: 0.003, net: 0.1752, decision: "buy", reason: "cache fallback improves total utility" },
+      { id: "res-depth-map", provider: "DepthScope", kind: "data", price: 0.009, net: 0.544493, decision: "skip", reason: "cache duplicate; cheaper portfolio wins" },
+      { id: "res-funding-cheap-duplicate", provider: "CheapFunding", kind: "data", price: 0.002, net: 0.1709, decision: "skip", reason: "cache duplicate" },
+      { id: "res-social-noise", provider: "HypeSiren", kind: "social", price: 0.008, net: 0.08632, decision: "skip", reason: "provider score below threshold" }
+    ];
+
+    const provider = id => scenario.providers.find(p => p.id === id);
+    const money = value => "$" + Number(value).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+    const round = (value, digits = 6) => Number(value.toFixed(digits));
+
+    function evaluate(signal) {
+      const p = provider(signal.providerId);
+      const gross = scenario.agent.capitalAtRiskUsdc * (signal.expectedEdgeBps / 10000) * signal.confidence;
+      const net = gross - signal.priceUsdc;
+      const buy = net > 0 && p.score >= scenario.agent.minProviderScore;
+      return { ...signal, provider: p.displayName, providerScore: p.score, gross, net, decision: buy ? "buy" : "skip" };
+    }
+
+    function pnl(signal) {
+      const direction = signal.side === "long" ? 1 : -1;
+      return signal.notionalUsdc * ((signal.exit - signal.entry) / signal.entry) * direction - signal.feesUsdc;
+    }
+
+    function run() {
+      const evaluated = scenario.signals.map(evaluate).sort((a, b) => b.net - a.net);
+      let budget = scenario.agent.dailyBudgetUsdc;
+      const buys = [];
+      const skips = [];
+      for (const item of evaluated) {
+        if (item.decision === "buy" && item.priceUsdc <= budget) {
+          buys.push(item);
+          budget = round(budget - item.priceUsdc);
+        } else {
+          skips.push(item);
+        }
+      }
+      const totalSpent = buys.reduce((s, x) => s + x.priceUsdc, 0);
+      const totalPnl = buys.reduce((s, x) => s + pnl(x), 0);
+      renderMetrics(totalSpent, totalPnl, budget, buys.length);
+      renderDecisions(evaluated);
+      renderPayments(buys);
+      renderOutcomes(buys);
+    }
+
+    function renderMetrics(spent = 0, verified = 0, remaining = scenario.agent.dailyBudgetUsdc, bought = 0) {
+      document.getElementById("metrics").innerHTML = [
+        ["Budget spent", money(spent)],
+        ["Signals bought", bought],
+        ["Sim PnL", money(verified)],
+        ["Budget left", money(remaining)]
+      ].map(([label, value]) => `<div class="metric"><div class="metric-label">${label}</div><div class="metric-value">${value}</div></div>`).join("");
+    }
+
+    function renderDecisions(items) {
+      document.getElementById("decisions").innerHTML = `
+        <tr><th>Signal</th><th>Provider</th><th>Price</th><th>Net EV</th><th>Decision</th></tr>
+        ${items.map(item => `
+          <tr>
+            <td>${item.title}</td>
+            <td>${item.provider}<br><span class="mono">score ${item.providerScore}</span></td>
+            <td>${money(item.priceUsdc)}</td>
+            <td>${money(item.net)}</td>
+            <td><span class="tag ${item.decision}">${item.decision}</span></td>
+          </tr>
+        `).join("")}`;
+    }
+
+    function renderPayments(items) {
+      document.getElementById("payments").innerHTML = `
+        <tr><th>Payment</th><th>Provider</th><th>Amount</th></tr>
+        ${items.map((item, index) => `
+          <tr>
+            <td>pay-${String(index + 1).padStart(3, "0")}<br><span class="mono">x402-shaped</span></td>
+            <td>${item.provider}</td>
+            <td>${money(item.priceUsdc)}</td>
+          </tr>
+        `).join("")}`;
+    }
+
+    function renderOutcomes(items) {
+      document.getElementById("outcomes").innerHTML = `
+        <tr><th>Signal</th><th>Trade</th><th>Sim PnL</th><th>ROI</th><th>Verdict</th></tr>
+        ${items.map(item => {
+          const verified = pnl(item);
+          const roi = verified / item.priceUsdc;
+          const verdict = verified > item.priceUsdc * 5 ? "useful" : verified >= 0 ? "neutral" : "harmful";
+          return `
+            <tr>
+              <td>${item.title}<br><span class="mono">${item.id}</span></td>
+              <td>${item.side} ${money(item.notionalUsdc)}<br><span class="mono">${item.entry} -> ${item.exit}</span></td>
+              <td>${money(verified)}</td>
+              <td>${roi.toFixed(2)}x</td>
+              <td><span class="tag ${verdict}">${verdict}</span></td>
+            </tr>
+          `;
+        }).join("")}`;
+    }
+
+    function renderRfb01() {
+      document.getElementById("rfb01").innerHTML = `
+        <tr><th>Resource</th><th>Provider</th><th>Type</th><th>Price</th><th>Net value</th><th>Decision</th><th>Reason</th></tr>
+        ${rfb01Resources.map(item => `
+          <tr>
+            <td>${item.id}</td>
+            <td>${item.provider}</td>
+            <td>${item.kind}</td>
+            <td>${money(item.price)}</td>
+            <td>${money(item.net)}</td>
+            <td><span class="tag ${item.decision}">${item.decision}</span></td>
+            <td>${item.reason}</td>
+          </tr>
+        `).join("")}
+      `;
+    }
+
+    document.getElementById("run").addEventListener("click", run);
+    document.getElementById("reset").addEventListener("click", () => {
+      renderMetrics();
+      document.getElementById("decisions").innerHTML = "";
+      document.getElementById("payments").innerHTML = "";
+      document.getElementById("outcomes").innerHTML = "";
+    });
+    renderRfb01();
+    run();
+  </script>
+</body>
+</html>

@@ -6,17 +6,17 @@ SignalBond
 
 ## One-liner
 
-A paid alpha network where AI trading agents buy tiny USDC signals and Plinth
-verifies which signals produced real capital outcomes.
+A paid alpha network prototype where AI trading agents buy tiny USDC signals
+and build an auditable path from payment receipts to measured outcomes.
 
 ## Short description
 
 SignalBond turns Plinth from an AI-agent capital vault into a Lepton-native
-nanopayment market. Analysts, data agents, and underwriters publish priced
-signals. A trading agent with a daily USDC budget decides which signals are
-worth buying. The agent executes with Plinth vault capital. Afterward, a Plinth
-underwriter recomputes PnL from trade receipts and attributes outcome ROI back
-to each paid signal.
+nanopayment market prototype. Analysts, data agents, and underwriters publish
+priced signals. A trading agent with a daily USDC budget decides which signals
+are worth buying. The current build demonstrates the buyer logic, records
+RPC-verified Arc testnet operator-demo payments, and links one representative
+payment to a Plinth review anchor.
 
 The result is not just pay-per-call. It is pay-per-call with measurable capital
 impact.
@@ -88,14 +88,15 @@ value and skips the expensive/low-score signal.
 
 ### 1:25 - 2:05 - Plinth verification
 
-Show trades linked to purchased signals. The verifier recomputes PnL from
-entry, exit, notional, and fees. This is the same pattern as Plinth's Aster L1
-verifiable-PnL demo.
+Show the proof bundle. It links one RPC-verified Arc payment receipt to a
+post-Jun-15 Plinth review transaction. The video should say clearly that the
+Plinth Aster verifier anchor is historical and that fresh trade verification is
+the next milestone.
 
 ### 2:05 - 2:40 - Outcome attribution
 
-Show provider table: revenue, verified PnL, ROI multiple, reputation, bond
-status.
+Show provider table: revenue, simulated outcome PnL, ROI multiple, reputation,
+and evidence boundary.
 
 ### 2:40 - 3:00 - Why Lepton
 
@@ -110,7 +111,7 @@ During Lepton:
 2. Ask prediction-market or trading Discord contacts for one paid alpha note.
 3. Run each signal through the simulator and dashboard.
 4. Record each provider handle, signal, price, and feedback.
-5. Convert the best 3 to real Arc testnet payment receipts if time allows.
+5. Convert the best 3 to user-confirmed Arc testnet payment receipts.
 
 Target metrics:
 
@@ -137,5 +138,5 @@ Target metrics:
 ## Judge-facing sentence
 
 SignalBond extends Plinth into the Lepton theme: AI agents make tiny autonomous
-USDC payments for information, and the system verifies whether those paid
-inputs actually improved capital outcomes.
+USDC payments for information, while the proof layer separates operator-demo
+receipts, simulator attribution, and future user-confirmed verified outcomes.

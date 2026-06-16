@@ -37,6 +37,12 @@ const summary = `# SignalBond Demo Artifacts
 
 Generated from the deterministic local demos.
 
+Hosted demo: https://ccheh.github.io/signalbond/
+
+Judge checklist: docs/judge-demo-checklist.md
+Video script: docs/video-script.md
+Provider intake: docs/provider-intake.md
+
 ## Main SignalBond loop
 
 - Signals offered: ${main.totals.signalOffers}
@@ -57,12 +63,14 @@ Generated from the deterministic local demos.
 
 ## Lepton scorecard
 
-- Weighted score: ${scorecard.weightedScore}/10
+- Strict weighted score: ${scorecard.weightedScore}/10
+- Raw weighted score before evidence caps: ${scorecard.rawWeightedScore}/10
 - Agentic sophistication: ${scorecard.sections.agenticSophistication.score}/10
 - Traction: ${scorecard.sections.traction.score}/10
 - Circle tool usage: ${scorecard.sections.circleToolUsage.score}/10
 - Innovation: ${scorecard.sections.innovation.score}/10
 - Code quality: ${scorecard.sections.codeQuality.score}/10
+- Strict caps applied: ${scorecard.strictCapsApplied.length ? scorecard.strictCapsApplied.map((item) => `${item.cap}/10 - ${item.reason}`).join("; ") : "none"}
 
 ## Ledger status
 

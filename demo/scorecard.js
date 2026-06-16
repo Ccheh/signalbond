@@ -29,12 +29,23 @@ function proofIntegrity() {
     String(proof.limitation).includes("historical");
 }
 
+function freshPlinthOutcomeProof() {
+  const proofPath = path.join(projectRoot, "artifacts", "proof-bundle.json");
+  if (!fs.existsSync(proofPath)) return false;
+  const proof = JSON.parse(fs.readFileSync(proofPath, "utf8"));
+  return String(proof.evidenceLevel).includes("fresh-plinth-verified") &&
+    !String(proof.limitation || "").includes("historical") &&
+    /^0x[a-fA-F0-9]{64}$/.test(proof.freshTradeTx || "") &&
+    /^0x[a-fA-F0-9]{64}$/.test(proof.freshVerificationTx || "");
+}
+
 function rubric() {
   const main = runSimulation();
   const rfb01 = runRfb01AutonomousBuyer();
   const ledgers = validateLedgers();
   const evidenceWarnings = [];
   const proofOk = proofIntegrity();
+  const freshOutcomeOk = freshPlinthOutcomeProof();
 
   const agenticChecks = [
     {
@@ -122,6 +133,11 @@ function rubric() {
       pass: proofOk
     },
     {
+      name: "Has fresh Plinth-verified outcome receipt",
+      pass: freshOutcomeOk,
+      note: freshOutcomeOk ? "fresh verification present" : "historical Plinth anchor only"
+    },
+    {
       name: "Scores providers by outcome ROI",
       pass: main.verifications.every((item) => typeof item.roiMultiple === "number")
     },
@@ -191,15 +207,42 @@ function rubric() {
   if (ledgers.unverifiedArcPayments > 0) {
     evidenceWarnings.push(`${ledgers.unverifiedArcPayments} Arc tx hash row(s) still need RPC verification.`);
   }
+  if (!freshOutcomeOk) {
+    evidenceWarnings.push("No fresh paid signal -> fresh trade -> Plinth-verified PnL loop yet; current ROI is simulator-sourced.");
+    sections.innovation.score = Math.min(sections.innovation.score, 6);
+  }
 
-  const weighted =
+  const rawWeighted =
     sections.agenticSophistication.score * sections.agenticSophistication.weight +
     sections.traction.score * sections.traction.weight +
     sections.circleToolUsage.score * sections.circleToolUsage.weight +
     sections.innovation.score * sections.innovation.weight;
+  const strictCaps = [];
+  if (ledgers.externalProviderRows === 0) {
+    strictCaps.push({
+      cap: 6,
+      reason: "no user-confirmed external providers"
+    });
+  }
+  if (!freshOutcomeOk) {
+    strictCaps.push({
+      cap: 6.4,
+      reason: "no fresh Plinth-verified outcome receipt"
+    });
+  }
+  if (ledgers.externalProviderRows === 0 && !freshOutcomeOk) {
+    strictCaps.push({
+      cap: 5.5,
+      reason: "prototype proof only: no external traction and no fresh verified trading outcome"
+    });
+  }
+  const cap = strictCaps.length ? Math.min(...strictCaps.map((item) => item.cap)) : 10;
+  const weighted = Math.min(rawWeighted, cap);
 
   return {
     weightedScore: Math.round(weighted * 10) / 10,
+    rawWeightedScore: Math.round(rawWeighted * 10) / 10,
+    strictCapsApplied: strictCaps,
     evidenceWarnings,
     ledgerEvidence: ledgers,
     sections

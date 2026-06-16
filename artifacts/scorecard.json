@@ -1,9 +1,25 @@
 {
-  "weightedScore": 7.6,
+  "weightedScore": 5.5,
+  "rawWeightedScore": 6.8,
+  "strictCapsApplied": [
+    {
+      "cap": 6,
+      "reason": "no user-confirmed external providers"
+    },
+    {
+      "cap": 6.4,
+      "reason": "no fresh Plinth-verified outcome receipt"
+    },
+    {
+      "cap": 5.5,
+      "reason": "prototype proof only: no external traction and no fresh verified trading outcome"
+    }
+  ],
   "evidenceWarnings": [
     "No user-confirmed external providers yet; operator-demo rows do not count as traction.",
     "Payment ledger has 3/10 target rows.",
-    "Arc receipts are real and RPC-verified, but they are operator-demo payments until external providers are confirmed."
+    "Arc receipts are real and RPC-verified, but they are operator-demo payments until external providers are confirmed.",
+    "No fresh paid signal -> fresh trade -> Plinth-verified PnL loop yet; current ROI is simulator-sourced."
   ],
   "ledgerEvidence": {
     "providerHeaderOk": true,
@@ -109,7 +125,7 @@
     },
     "innovation": {
       "weight": 0.2,
-      "score": 10,
+      "score": 6,
       "checks": [
         {
           "name": "Connects paid inputs to outcome attribution",
@@ -118,6 +134,11 @@
         {
           "name": "Links a paid input to a Plinth proof bundle",
           "pass": true
+        },
+        {
+          "name": "Has fresh Plinth-verified outcome receipt",
+          "pass": false,
+          "note": "historical Plinth anchor only"
         },
         {
           "name": "Scores providers by outcome ROI",

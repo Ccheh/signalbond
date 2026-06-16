@@ -17,7 +17,8 @@ Therefore SignalBond should optimize for:
 1. a real agent decision loop;
 2. real users or providers after June 15;
 3. real or clearly x402-shaped USDC payments on Arc;
-4. one sharp innovation: paid alpha with verified outcome attribution.
+4. one sharp innovation: paid alpha with measurable outcome attribution and a
+   Plinth verification path.
 
 ## RFB posture
 
@@ -101,7 +102,6 @@ Targets:
 - 20 seconds: Lepton problem and one-line product.
 - 45 seconds: agent evaluates paid signals and refuses one.
 - 45 seconds: payment ledger and provider monetization.
-- 45 seconds: Plinth verifier computes ROI and provider reputation.
+- 45 seconds: proof bundle and verifier path for ROI and provider reputation.
 - 25 seconds: traction after June 15.
 - 20 seconds: why Arc/Circle/Nanopayments make this possible.
-

@@ -123,6 +123,11 @@
       background: transparent;
       border-color: var(--line);
     }
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
     .side {
       padding: 20px;
       display: grid;
@@ -267,7 +272,7 @@
         <div class="eyebrow"><span class="dot"></span> Lepton build after Jun 15</div>
         <h1>SignalBond</h1>
         <p class="lead">
-          A paid alpha network for AI trading agents. Agents spend tiny
+          A paid alpha network prototype for AI trading agents. Agents spend tiny
           <strong>USDC</strong> payments on signals, data, and reviews. The
           current proof links operator-demo Arc receipts to a Plinth review
           anchor, then separates that from future external traction.
@@ -283,7 +288,7 @@
     <section class="grid">
       <article class="card span-12">
         <h2>RFB coverage</h2>
-        <p class="sub">One product surface, six Lepton angles. The buyer is an AI agent, the seller is a creator or specialist agent, and the outcome is verified capital impact.</p>
+        <p class="sub">One product surface, six Lepton angles. The buyer is an AI agent, the seller is a creator or specialist agent, and the outcome layer separates simulator attribution from chain-verifiable evidence.</p>
         <div class="rfb">
           <span><b>RFB 01</b>Autonomous paid research and data buying.</span>
           <span><b>RFB 02</b>Signals and reviews sold per call.</span>
@@ -295,12 +300,40 @@
       </article>
 
       <article class="card span-12">
+        <h2>Current evidence</h2>
+        <p class="sub">Strict status: the payment rail and proof mechanics are live on Arc testnet; external provider traction is still open.</p>
+        <table>
+          <tr><th>Evidence</th><th>Status</th><th>Link</th></tr>
+          <tr>
+            <td>Arc ERC-20 USDC receipts</td>
+            <td>3 RPC-verified operator-demo payments</td>
+            <td><a href="https://testnet.arcscan.app/tx/0x46890d318f9a8d3969ec294fae327a04c22182697d4d165c57e60034cfaf6d0b">payment tx</a></td>
+          </tr>
+          <tr>
+            <td>Plinth linkage review</td>
+            <td>Post-Jun-15 UnderwriterReviewPosted on Arc testnet</td>
+            <td><a href="https://testnet.arcscan.app/tx/0xfb6ba0e4bed58514eeb2fab164e7b12b96d28b2f136b8af9f2422426f0a49ee3">review tx</a></td>
+          </tr>
+          <tr>
+            <td>Proof bundle</td>
+            <td>Hash-replayable review file and JSON evidence package</td>
+            <td><a href="https://github.com/Ccheh/signalbond/blob/main/artifacts/proof-bundle.json">proof-bundle.json</a></td>
+          </tr>
+          <tr>
+            <td>External provider traction</td>
+            <td>0 user-confirmed rows; not claimed as complete</td>
+            <td><a href="https://github.com/Ccheh/signalbond/issues/1">provider issue</a></td>
+          </tr>
+        </table>
+      </article>
+
+      <article class="card span-12">
         <h2>Payment and verification loop</h2>
         <div class="flow">
           <div class="step"><b>1. Publish</b><p>Provider posts a priced signal with confidence, expected edge, and optional bond.</p></div>
           <div class="step"><b>2. Buy</b><p>Agent ranks signals by expected value after price and spends within budget.</p></div>
-          <div class="step"><b>3. Execute</b><p>Agent trades with Plinth-managed capital, linking trades to bought signals.</p></div>
-          <div class="step"><b>4. Verify</b><p>Underwriter recomputes PnL from trade receipts and fees.</p></div>
+          <div class="step"><b>3. Execute</b><p>Demo trades are linked to bought signals; production execution uses Plinth-managed capital.</p></div>
+          <div class="step"><b>4. Verify</b><p>Proof bundle links Arc receipts to Plinth review evidence; fresh trade verification is the next milestone.</p></div>
           <div class="step"><b>5. Score</b><p>Provider reputation updates from outcome ROI, not social claims.</p></div>
         </div>
       </article>
@@ -337,7 +370,7 @@
           New surface: paid alpha market<br>
           New agent loop: budgeted buying<br>
           New evidence: 3 Arc receipts<br>
-          Plinth review: 0x7dff...27d8<br>
+          Plinth review: 0xfb6b...9ee3<br>
           Next: recruit 3-5 providers
         </div>
       </article>

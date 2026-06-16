@@ -26,7 +26,8 @@ SignalBond applies that lesson to trading intelligence:
   underwriter review;
 - the buyer is an AI trading agent with a budget;
 - the payment is tiny USDC;
-- the measurable outcome is verified PnL.
+- the current measurable outcome is simulator PnL, with Plinth verification as
+  the production path.
 
 ## Why this is not a Plinth resubmission
 
@@ -45,8 +46,9 @@ SignalBond is a new product layer:
 - trading agents buy signals autonomously;
 - every purchase creates a payment record;
 - every signal can be tied to later trades;
-- Plinth verifies the capital outcome;
-- the market ranks providers by verified ROI, not marketing claims.
+- the proof bundle links payment receipts to the Plinth verification pattern;
+- the market can rank providers by measured ROI first, then verified ROI once
+  fresh trade receipts exist.
 
 The Lepton progress after June 15 should be measured as:
 
@@ -96,7 +98,7 @@ SignalBond answer:
 Demo proof:
 
 - The simulator shows an agent buying 3 signals and refusing 1.
-- The web UI shows total budget used and cost per verified PnL dollar.
+- The web UI shows total budget used and cost per simulated outcome dollar.
 
 ### RFB 02 - Selling Agent Services via Nanopayments
 
@@ -114,7 +116,7 @@ SignalBond answer:
 Demo proof:
 
 - Each provider receives a tiny payment in the ledger.
-- The UI ranks providers by revenue and verified ROI.
+- The UI ranks providers by revenue and measured outcome ROI.
 
 ### RFB 03 - Agent-to-Agent Nanopayment Networks
 

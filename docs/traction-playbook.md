@@ -55,7 +55,7 @@ Ask:
 ```text
 Hey Lepton builders - I am building SignalBond, a paid alpha network for AI trading agents.
 
-The idea: instead of forcing creators/analysts into subscriptions, an AI trading agent can pay tiny USDC amounts for one signal, one data update, or one underwriter review. Then Plinth verifies whether that paid input actually helped the vault's PnL.
+The idea: instead of forcing creators/analysts into subscriptions, an AI trading agent can pay tiny USDC amounts for one signal, one data update, or one underwriter review. The current demo shows the payment and attribution loop; the production path uses Plinth to verify whether that paid input helped vault PnL.
 
 I am looking for 3-5 people to publish one test signal:
 - title

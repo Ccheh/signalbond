@@ -81,19 +81,19 @@ Minimal route:
 
 - Use existing Plinth verifiable-PnL data first.
 - Add a mapping from `signalId` to `tradeReceipt`.
-- Export a `verificationReceipt.json` that contains cost, verified PnL, and
-  ROI.
+- Export a `verificationReceipt.json` that contains cost, Plinth-verified PnL,
+  and ROI once a fresh trade receipt exists.
 
 Acceptance criteria:
 
 - one Plinth vault id;
 - one verifier receipt;
 - one signal-to-trade attribution receipt;
-- dashboard displays verified PnL.
+- dashboard displays fresh Plinth-verified PnL.
 
 Why it matters:
 
-- This is the core innovation: paid signal plus verified outcome.
+- This is the target innovation: paid signal plus verified outcome.
 
 ## M4 - Provider onboarding surface
 
@@ -149,4 +149,3 @@ The winning path is not maximum protocol surface. It is a clear new behavior:
 
 > An AI agent paid tiny USDC for information, used it, and Plinth verified
 > whether it helped.
-

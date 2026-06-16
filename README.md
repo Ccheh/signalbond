@@ -5,8 +5,8 @@
 SignalBond is the Lepton-era product layer on top of Plinth. Plinth gives an
 AI trading agent a non-custodial USDC vault and verifiable PnL. SignalBond adds
 the missing market around it: agents can autonomously buy tiny paid signals,
-research, data, or underwriter reviews; execute with vault capital; then verify
-whether the paid input actually helped.
+research, data, or underwriter reviews; measure simulated outcomes today; and
+graduate useful inputs into Plinth-verified capital outcomes.
 
 ## Current evidence level
 
@@ -28,8 +28,28 @@ The thesis is simple:
 2. AI agents are the first natural buyers of sub-cent and cent-level paid
    information, because they can evaluate many sources continuously.
 3. A paid signal is only worth trusting if its outcome is measurable.
-4. Plinth already verifies capital outcomes, so it can turn paid alpha into an
-   accountable market.
+4. Plinth already provides the verification pattern needed to turn paid alpha
+   into an accountable market once fresh trade receipts are added.
+
+## What judges can verify now
+
+- Run the deterministic RFB 01 buyer simulator locally.
+- Recompute the payment ledger and see that simulated rows are separated from
+  Arc testnet rows.
+- Replay three Arc testnet ERC-20 USDC payment receipts by RPC.
+- Recompute the proof-bundle hash and inspect the post-Jun-15 Plinth linkage
+  review transaction.
+- Inspect the static hosted demo package and submission artifacts.
+
+## What is not proven yet
+
+- External provider traction is still zero until real people or teams publish,
+  buy, or review signals after June 15.
+- The current Arc receipts are operator-demo receipts, not market adoption.
+- The Plinth Aster verifier anchor is historical architecture proof, not fresh
+  Lepton trading PnL.
+- A fresh paid signal -> fresh trade -> Plinth-verified PnL loop remains the
+  next milestone.
 
 ## Lepton fit
 
@@ -58,7 +78,8 @@ Plinth answered:
 SignalBond answers:
 
 > Can an AI trading agent autonomously buy paid information, route budget to the
-> best providers, and prove which paid signals produced real capital outcomes?
+> best providers, and build an auditable path from paid signals to measured
+> capital outcomes?
 
 That is a bigger product. Plinth is infrastructure. SignalBond is a market.
 
@@ -101,7 +122,13 @@ That demo shows an agent discovering paid resources, ranking them by expected
 value after price, avoiding duplicated cached data, respecting a daily budget,
 and paying only for resources that clear the policy.
 
-The web demo is static and can be opened directly:
+The hosted demo is:
+
+```text
+https://ccheh.github.io/signalbond/
+```
+
+The same static demo can be opened locally:
 
 ```text
 path\to\arc\signalbond\web\index.html
@@ -144,11 +171,12 @@ For Lepton, the submission should prove all four judging categories:
 | Agentic sophistication | Agent autonomously selects paid signals under a budget and refuses bad EV purchases. |
 | Traction | At least 3-5 real humans or teams publish signals, buy signals, or review the demo after June 15. |
 | Circle tool usage | Arc USDC, x402/Nanopayments-shaped payment records, Plinth vault/verifier, public GitHub. |
-| Innovation | Outcome-attributed paid alpha: not just pay-per-call, but pay-per-call with verified capital impact. |
+| Innovation | Outcome-attributed paid alpha: not just pay-per-call, but pay-per-call with measurable capital impact and a Plinth verification path. |
 
 ## Short pitch
 
-SignalBond is a paid alpha network for AI trading agents. Agents spend tiny
-USDC payments on research, data, and underwriter reviews; Plinth verifies the
-resulting PnL; and every provider gets an onchain-style ROI record. It turns
-creator monetization into accountable machine commerce.
+SignalBond is a paid alpha network prototype for AI trading agents. Agents
+spend tiny USDC payments on research, data, and underwriter reviews; the current
+build records RPC-verified Arc receipts and links one representative receipt to
+a Plinth review anchor. The production target is accountable machine commerce:
+paid inputs scored by fresh, Plinth-verified capital outcomes.

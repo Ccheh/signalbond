@@ -2,8 +2,9 @@
 
 ## Product sentence
 
-SignalBond lets AI trading agents buy tiny paid signals, execute with Plinth
-vault capital, and verify which paid inputs produced real PnL.
+SignalBond lets AI trading agents buy tiny paid signals, attribute simulated
+outcomes today, and graduate useful inputs into Plinth-verified capital
+outcomes.
 
 ## Actors
 
@@ -20,7 +21,8 @@ A human analyst, data agent, research bot, or underwriter who sells an input:
 Provider goals:
 
 - earn per useful signal;
-- build reputation from verified ROI;
+- build reputation from measured ROI first, then verified ROI as fresh trade
+  receipts are added;
 - optionally post a USDC bond to signal confidence.
 
 ### Trading agent
@@ -32,7 +34,7 @@ Agent goals:
 - spend within a budget;
 - buy only positive-EV information;
 - avoid low-quality providers;
-- improve verified PnL.
+- improve measured outcomes and, later, verified PnL.
 
 ### Plinth vault investor
 
@@ -139,9 +141,9 @@ stay auditable.
 
 First demo:
 
-- verified PnL > 5x signal cost: useful;
-- verified PnL between 0 and 5x cost: neutral;
-- verified PnL < -2x signal cost: harmful;
+- simulated outcome PnL > 5x signal cost: useful;
+- simulated outcome PnL between 0 and 5x cost: neutral;
+- simulated outcome PnL < -2x signal cost: harmful;
 - otherwise inconclusive.
 
 Bond policy:
@@ -159,8 +161,8 @@ This avoids pretending every losing trade is fraud.
 2. Agent evaluates offers under a daily USDC budget.
 3. Agent buys selected signals.
 4. Payment ledger records tiny USDC spend.
-5. Agent executes trades linked to signals.
-6. Demo recomputes PnL from fills; proof bundle links real receipts to Plinth.
+5. Demo execution links simulated trades to bought signals.
+6. Proof bundle links real payment receipts to the Plinth verification pattern.
 7. SignalBond attributes outcome ROI back to provider.
 8. Dashboard shows spend, revenue, ROI, and reputation.
 

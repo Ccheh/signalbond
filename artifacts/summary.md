@@ -2,6 +2,12 @@
 
 Generated from the deterministic local demos.
 
+Hosted demo: https://ccheh.github.io/signalbond/
+
+Judge checklist: docs/judge-demo-checklist.md
+Video script: docs/video-script.md
+Provider intake: docs/provider-intake.md
+
 ## Main SignalBond loop
 
 - Signals offered: 4
@@ -22,12 +28,14 @@ Generated from the deterministic local demos.
 
 ## Lepton scorecard
 
-- Weighted score: 7.6/10
+- Strict weighted score: 5.5/10
+- Raw weighted score before evidence caps: 6.8/10
 - Agentic sophistication: 10/10
 - Traction: 2/10
 - Circle tool usage: 10/10
-- Innovation: 10/10
+- Innovation: 6/10
 - Code quality: 10/10
+- Strict caps applied: 6/10 - no user-confirmed external providers; 6.4/10 - no fresh Plinth-verified outcome receipt; 5.5/10 - prototype proof only: no external traction and no fresh verified trading outcome
 
 ## Ledger status
 

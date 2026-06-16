@@ -19,7 +19,7 @@
     "ledger:verify-receipts": "node demo/verify-arc-receipts.js",
     "ledger:validate": "node demo/validate-ledgers.js",
     "artifacts": "node demo/export-artifacts.js",
-    "test": "node demo/signalbond-sim.test.js && node demo/rfb01-autonomous-buyer.test.js && node demo/learning-loop.test.js && node demo/ledger-validation.test.js && node demo/proof-bundle.test.js && node demo/public-materials-lint.test.js"
+    "test": "node demo/signalbond-sim.test.js && node demo/rfb01-autonomous-buyer.test.js && node demo/learning-loop.test.js && node demo/ledger-validation.test.js && node demo/proof-bundle.test.js && node demo/scorecard.test.js && node demo/public-materials-lint.test.js"
   },
   "keywords": [
     "arc",

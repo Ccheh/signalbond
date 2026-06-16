@@ -113,7 +113,8 @@ Decision:
 
 Hypothesis:
 
-- Link every signal purchase to later trades and verified PnL.
+- Link every signal purchase to later trades and, once fresh trade receipts
+  exist, verified PnL.
 
 What it solves:
 
@@ -287,4 +288,3 @@ Next fix:
 
 - Ship a working simulator and static dashboard now.
 - Then wire real Arc testnet payment events for 3-5 test signals.
-
