@@ -1,17 +1,40 @@
 import { runSimulation } from "./signalbond-sim.js";
 import { runRfb01AutonomousBuyer } from "./rfb01-autonomous-buyer.js";
 import { validateLedgers } from "./validate-ledgers.js";
-import { pathToFileURL } from "node:url";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const projectRoot = path.resolve(__dirname, "..");
 
 function scoreFromChecks(checks) {
   const passed = checks.filter((check) => check.pass).length;
   return Math.round((passed / checks.length) * 10 * 10) / 10;
 }
 
+function proofIntegrity() {
+  const proofPath = path.join(projectRoot, "artifacts", "proof-bundle.json");
+  if (!fs.existsSync(proofPath)) return false;
+  const proof = JSON.parse(fs.readFileSync(proofPath, "utf8"));
+  return /^0x[a-fA-F0-9]{64}$/.test(proof.paymentTx) &&
+    /^0x[a-fA-F0-9]{64}$/.test(proof.linkageReviewTx) &&
+    /^0x[a-fA-F0-9]{64}$/.test(proof.reviewHash) &&
+    proof.paymentChainId === 5042002 &&
+    proof.linkageReviewChainId === 5042002 &&
+    proof.linkageReviewTxStatus === 1 &&
+    proof.linkageReviewTo === proof.plinthContract &&
+    String(proof.evidenceLevel).includes("operator-demo") &&
+    String(proof.limitation).includes("historical");
+}
+
 function rubric() {
   const main = runSimulation();
   const rfb01 = runRfb01AutonomousBuyer();
   const ledgers = validateLedgers();
+  const evidenceWarnings = [];
+  const proofOk = proofIntegrity();
 
   const agenticChecks = [
     {
@@ -56,7 +79,10 @@ function rubric() {
     },
     {
       name: "Payment ledger has 10+ events",
-      pass: ledgers.paymentRows >= 10 && ledgers.receiptsValid && ledgers.amountsValid,
+      pass: ledgers.paymentRows >= 10 &&
+        ledgers.receiptsValid &&
+        ledgers.amountsValid &&
+        ledgers.duplicatePaymentIds === 0,
       note: `${ledgers.paymentRows}/10 payment rows`
     }
   ];
@@ -73,31 +99,34 @@ function rubric() {
         ledgers.receiptsValid
     },
     {
-      name: "Has real Arc testnet payment receipts",
-      pass: ledgers.realPayments >= 3 && ledgers.receiptsValid,
-      note: `${ledgers.realPayments}/3 real tx hashes`
+      name: "Has RPC-verified Arc testnet payment receipts",
+      pass: ledgers.verifiedArcPayments >= 3 &&
+        ledgers.receiptsValid &&
+        ledgers.unverifiedArcPayments === 0 &&
+        ledgers.duplicateTxHashes === 0,
+      note: `${ledgers.verifiedArcPayments}/3 RPC-verified tx hashes`
     },
     {
       name: "Anchors outcome verification in Plinth",
-      pass: true
+      pass: proofOk
     }
   ];
 
   const innovationChecks = [
     {
-      name: "Connects paid inputs to verified PnL",
+      name: "Connects paid inputs to outcome attribution",
       pass: main.verifications.length >= 3
     },
     {
-      name: "Scores providers by verified outcome",
+      name: "Links a paid input to a Plinth proof bundle",
+      pass: proofOk
+    },
+    {
+      name: "Scores providers by outcome ROI",
       pass: main.verifications.every((item) => typeof item.roiMultiple === "number")
     },
     {
       name: "Combines creator monetization with machine buyers",
-      pass: true
-    },
-    {
-      name: "Documents honest limits",
       pass: true
     }
   ];
@@ -149,6 +178,20 @@ function rubric() {
     }
   };
 
+  if (ledgers.externalProviderRows === 0) {
+    evidenceWarnings.push("No user-confirmed external providers yet; operator-demo rows do not count as traction.");
+    sections.traction.score = Math.min(sections.traction.score, 2);
+  }
+  if (ledgers.paymentRows < 10) {
+    evidenceWarnings.push(`Payment ledger has ${ledgers.paymentRows}/10 target rows.`);
+  }
+  if (ledgers.verifiedArcPayments > 0 && ledgers.verifiedExternalArcPayments === 0) {
+    evidenceWarnings.push("Arc receipts are real and RPC-verified, but they are operator-demo payments until external providers are confirmed.");
+  }
+  if (ledgers.unverifiedArcPayments > 0) {
+    evidenceWarnings.push(`${ledgers.unverifiedArcPayments} Arc tx hash row(s) still need RPC verification.`);
+  }
+
   const weighted =
     sections.agenticSophistication.score * sections.agenticSophistication.weight +
     sections.traction.score * sections.traction.weight +
@@ -157,12 +200,18 @@ function rubric() {
 
   return {
     weightedScore: Math.round(weighted * 10) / 10,
+    evidenceWarnings,
+    ledgerEvidence: ledgers,
     sections
   };
 }
 
 function printHuman(result) {
-  console.log(`SignalBond weighted Lepton score: ${result.weightedScore}/10`);
+  console.log(`SignalBond weighted evidence score: ${result.weightedScore}/10`);
+  if (result.evidenceWarnings.length) {
+    console.log("\nEvidence warnings:");
+    for (const warning of result.evidenceWarnings) console.log(`- ${warning}`);
+  }
   for (const [name, section] of Object.entries(result.sections)) {
     console.log(`\n${name}: ${section.score}/10`);
     for (const check of section.checks) {

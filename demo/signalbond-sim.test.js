@@ -10,7 +10,8 @@ assert.equal(result.totals.signalsSkipped, 1);
 assert.equal(result.totals.budgetSpentUsdc, 0.036);
 assert.equal(result.totals.remainingBudgetUsdc, 0.014);
 assert.equal(result.totals.providerRevenueUsdc, 0.036);
-assert.ok(result.totals.verifiedPnlUsdc > 0);
+assert.ok(result.totals.outcomePnlUsdc > 0);
+assert.equal(result.totals.verificationSource, "simulator");
 
 const skippedIds = new Set(result.skipped.map((item) => item.signalId));
 assert.ok(skippedIds.has("sig-social-004"));
@@ -22,6 +23,7 @@ assert.ok(boughtIds.has("sig-polymarket-003"));
 
 for (const receipt of result.verifications) {
   assert.equal(receipt.verdict, "useful");
+  assert.equal(receipt.verificationSource, "simulator");
   assert.ok(receipt.roiMultiple > 1);
   assert.ok(receipt.nextProviderScore > receipt.priorProviderScore);
   assert.equal(receipt.slashUsdc, 0);

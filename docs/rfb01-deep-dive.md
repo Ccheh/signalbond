@@ -92,7 +92,7 @@ what happens afterward:
 1. SignalBond buyer spends small USDC on resources.
 2. Agent trades with Plinth vault capital.
 3. Plinth verifier recomputes PnL.
-4. SignalBond updates provider reputation based on verified outcome.
+4. SignalBond updates provider reputation based on outcome evidence.
 
 That closes the loop RFB 01 alone does not solve: not just "did the agent buy
 data?" but "was buying that data worth it?"

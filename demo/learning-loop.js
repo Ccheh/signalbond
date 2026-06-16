@@ -6,7 +6,7 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function applyVerifiedScores(market, verifications) {
+function applyOutcomeScores(market, verifications) {
   const nextMarket = clone(market);
   const byProvider = new Map(verifications.map((item) => [item.providerId, item]));
 
@@ -16,7 +16,7 @@ function applyVerifiedScores(market, verifications) {
     return {
       ...provider,
       score: verification.nextProviderScore,
-      scoreSource: `verified ROI ${verification.roiMultiple}x on ${verification.signalId}`
+      scoreSource: `${verification.verificationSource} ROI ${verification.roiMultiple}x on ${verification.signalId}`
     };
   });
 
@@ -26,7 +26,7 @@ function applyVerifiedScores(market, verifications) {
 export function runLearningLoop() {
   const before = runRfb01AutonomousBuyer(defaultMarket);
   const signalOutcome = runSimulation();
-  const nextMarket = applyVerifiedScores(defaultMarket, signalOutcome.verifications);
+  const nextMarket = applyOutcomeScores(defaultMarket, signalOutcome.verifications);
   const after = runRfb01AutonomousBuyer(nextMarket);
 
   const changedProviders = nextMarket.providers
@@ -54,7 +54,7 @@ export function runLearningLoop() {
 function printHuman(result) {
   console.log("SignalBond learning loop");
   console.log("");
-  console.log("Verified provider score updates:");
+  console.log("Provider score updates from simulated outcomes:");
   for (const item of result.changedProviders) {
     console.log(`- ${item.provider}: ${item.priorScore} -> ${item.nextScore} (${item.source})`);
   }

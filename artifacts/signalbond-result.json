@@ -111,7 +111,8 @@
       "notionalUsdc": 80,
       "feesUsdc": 0.031,
       "grossPnlUsdc": 0.170827,
-      "verifiedPnlUsdc": 0.139827
+      "outcomePnlUsdc": 0.139827,
+      "verificationSource": "simulator"
     },
     {
       "id": "trade-sig-eth-risk-002",
@@ -122,7 +123,8 @@
       "notionalUsdc": 45,
       "feesUsdc": 0.012,
       "grossPnlUsdc": 0.163408,
-      "verifiedPnlUsdc": 0.151408
+      "outcomePnlUsdc": 0.151408,
+      "verificationSource": "simulator"
     },
     {
       "id": "trade-sig-polymarket-003",
@@ -133,7 +135,8 @@
       "notionalUsdc": 30,
       "feesUsdc": 0.004,
       "grossPnlUsdc": 2.5,
-      "verifiedPnlUsdc": 2.496
+      "outcomePnlUsdc": 2.496,
+      "verificationSource": "simulator"
     }
   ],
   "verifications": [
@@ -142,7 +145,8 @@
       "providerId": "funding-farmer",
       "provider": "FundingFarmer",
       "signalCostUsdc": 0.012,
-      "verifiedPnlUsdc": 0.139827,
+      "outcomePnlUsdc": 0.139827,
+      "verificationSource": "simulator",
       "roiMultiple": 11.652,
       "verdict": "useful",
       "priorProviderScore": 74,
@@ -155,7 +159,8 @@
       "providerId": "risk-lens",
       "provider": "RiskLens",
       "signalCostUsdc": 0.006,
-      "verifiedPnlUsdc": 0.151408,
+      "outcomePnlUsdc": 0.151408,
+      "verificationSource": "simulator",
       "roiMultiple": 25.235,
       "verdict": "useful",
       "priorProviderScore": 81,
@@ -168,7 +173,8 @@
       "providerId": "macro-mira",
       "provider": "MacroMira",
       "signalCostUsdc": 0.018,
-      "verifiedPnlUsdc": 2.496,
+      "outcomePnlUsdc": 2.496,
+      "verificationSource": "simulator",
       "roiMultiple": 138.667,
       "verdict": "useful",
       "priorProviderScore": 68,
@@ -184,7 +190,8 @@
     "budgetUsdc": 0.05,
     "budgetSpentUsdc": 0.036,
     "remainingBudgetUsdc": 0.014,
-    "verifiedPnlUsdc": 2.787235,
+    "outcomePnlUsdc": 2.787235,
+    "verificationSource": "simulator",
     "providerRevenueUsdc": 0.036
   }
 }

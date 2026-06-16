@@ -15,7 +15,7 @@ SignalBond turns Plinth from an AI-agent capital vault into a Lepton-native
 nanopayment market. Analysts, data agents, and underwriters publish priced
 signals. A trading agent with a daily USDC budget decides which signals are
 worth buying. The agent executes with Plinth vault capital. Afterward, a Plinth
-underwriter recomputes PnL from trade receipts and attributes verified ROI back
+underwriter recomputes PnL from trade receipts and attributes outcome ROI back
 to each paid signal.
 
 The result is not just pay-per-call. It is pay-per-call with measurable capital
@@ -63,6 +63,8 @@ New Lepton-specific work:
 - renamed and scoped a new product layer: SignalBond;
 - built a deterministic paid-signal simulator;
 - built a static dashboard for judges;
+- recorded 3 real Arc testnet ERC-20 USDC operator-demo payment receipts;
+- posted a SignalBond linkage review to Plinth on Arc testnet;
 - wrote RFB mapping and product spec;
 - wrote a submission script focused on post-Agora product progress;
 - prepared traction workflow for recruiting signal providers.
@@ -122,6 +124,10 @@ Target metrics:
 
 - First version uses x402-shaped payment records, not production Gateway
   settlement.
+- Current real receipts are operator-demo receipts until external providers are
+  user-confirmed.
+- The Plinth Aster verifier anchor is historical; SignalBond's new Lepton work
+  is the paid-signal layer, Arc payment receipts, and linkage review.
 - Signal attribution is transparent but not mathematically final for complex
   multi-factor trades.
 - Bond slashing is simulated first; production slashing needs careful dispute

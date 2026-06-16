@@ -11,13 +11,15 @@ whether the paid input actually helped.
 ## Current evidence level
 
 This repository currently ships a deterministic simulator, an RFB 01
-autonomous-buyer demo, ledger validation, and generated judge artifacts.
-Payment rows are explicitly marked as `simulated` until real Arc testnet
-transaction hashes are added to `traction/payments.csv`.
+autonomous-buyer demo, RPC-backed ledger validation, real Arc testnet payment
+receipts, a Plinth linkage proof bundle, and generated judge artifacts. Payment
+rows distinguish `simulated` from `arc-testnet`, and Arc rows only count as
+verified after `npm run ledger:verify-receipts` writes chain proof fields into
+`traction/payments.csv`.
 
 Do not read `x402-shaped` records as production Gateway settlement. The Lepton
-goal is to upgrade at least 3 payment records into real Arc testnet receipts
-before submission.
+goal is to turn the current operator-demo receipts into user-confirmed external
+provider traction before submission.
 
 The thesis is simple:
 
@@ -62,7 +64,7 @@ That is a bigger product. Plinth is infrastructure. SignalBond is a market.
 
 ## Demo
 
-The first demo is intentionally dependency-free and auditable:
+The local simulator is intentionally dependency-free and auditable:
 
 ```bash
 cd path\to\arc\signalbond
@@ -73,14 +75,20 @@ npm run artifacts
 node demo/signalbond-sim.js
 ```
 
+The chain proof replay uses Foundry `cast`, Arc RPC, and the local `.env`:
+
+```bash
+npm run ledger:verify-receipts
+```
+
 It runs this loop:
 
 1. Load a set of paid alpha providers and signal offers.
 2. Let the AI trading agent rank signals by expected value after price.
 3. Spend a tiny USDC budget on selected signals.
 4. Simulate trades linked to those purchased signals.
-5. Recompute PnL from fills, like a Plinth underwriter.
-6. Attribute verified ROI back to each signal provider.
+5. Recompute demo PnL from fills, then link real receipts to a Plinth review.
+6. Attribute outcome ROI back to each signal provider.
 7. Update provider reputation and bond outcomes.
 
 RFB 01 has its own stricter demo because it is the hardest part of the brief:
@@ -107,8 +115,25 @@ accountable alpha economy for machines:
 - Agents buy information because it has measurable expected value.
 - Providers earn because their work changes capital outcomes.
 - Bad signals lose reputation or bonded capital.
-- Users can distinguish simulator spend from real Arc testnet receipts, then
-  inspect provider revenue and verified PnL.
+- Users can distinguish simulator spend from RPC-verified Arc testnet receipts,
+  then inspect provider revenue and outcome attribution.
+
+## Proof bundle
+
+The current proof bundle lives at `artifacts/proof-bundle.json`.
+
+It contains:
+
+- a representative RPC-verified Arc testnet ERC-20 USDC payment receipt;
+- one post-Jun-15 Plinth `UnderwriterReviewPosted` linkage transaction for
+  that receipt;
+- a review hash and review URI;
+- a clear limitation that the Plinth Aster verifier anchor is historical and is
+  reused as the architecture proof, not counted as new Lepton traction.
+
+The full ledger currently contains three RPC-verified operator-demo receipts,
+all paid to one operator-controlled demo wallet. Those receipts prove the Arc
+payment rail, not external user traction.
 
 ## Hackathon definition of done
 

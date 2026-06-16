@@ -19,6 +19,8 @@ const rfb01 = runRfb01AutonomousBuyer();
 const scorecard = rubric();
 const ledgers = validateLedgers();
 const learning = runLearningLoop();
+const proofPath = path.join(artifactDir, "proof-bundle.json");
+const proofBundle = fs.existsSync(proofPath) ? JSON.parse(fs.readFileSync(proofPath, "utf8")) : null;
 
 function writeJson(name, value) {
   fs.writeFileSync(path.join(artifactDir, name), `${JSON.stringify(value, null, 2)}\n`);
@@ -29,6 +31,7 @@ writeJson("rfb01-result.json", rfb01);
 writeJson("scorecard.json", scorecard);
 writeJson("ledger-validation.json", ledgers);
 writeJson("learning-loop.json", learning);
+if (proofBundle) writeJson("proof-bundle.json", proofBundle);
 
 const summary = `# SignalBond Demo Artifacts
 
@@ -39,8 +42,9 @@ Generated from the deterministic local demos.
 - Signals offered: ${main.totals.signalOffers}
 - Signals bought: ${main.totals.signalsBought}
 - Budget spent: ${main.totals.budgetSpentUsdc} USDC
-- Verified PnL: ${main.totals.verifiedPnlUsdc} USDC
+- Simulated outcome PnL: ${main.totals.outcomePnlUsdc} USDC
 - Provider revenue: ${main.totals.providerRevenueUsdc} USDC
+- Outcome source: ${main.totals.verificationSource}
 
 ## RFB01 autonomous buyer
 
@@ -64,11 +68,21 @@ Generated from the deterministic local demos.
 
 - External provider rows: ${ledgers.externalProviderRows}
 - Payment rows: ${ledgers.paymentRows}
-- Real Arc tx hashes: ${ledgers.realPayments}
+- RPC-verified Arc tx hashes: ${ledgers.verifiedArcPayments}
+- User-confirmed external providers: ${ledgers.externalProviderRows}
+- Operator-demo payments: ${ledgers.operatorDemoPayments}
+
+## Proof bundle
+
+${proofBundle ? `- Payment tx: ${proofBundle.paymentTx}
+- Linkage review tx: ${proofBundle.linkageReviewTx}
+- Review hash: ${proofBundle.reviewHash}
+- Evidence level: ${proofBundle.evidenceLevel}
+- Limitation: ${proofBundle.limitation}` : "- Not generated yet"}
 
 ## Learning loop
 
-- Providers updated from verified outcomes: ${learning.changedProviders.length}
+- Providers updated from simulated outcomes: ${learning.changedProviders.length}
 - Before purchases: ${learning.beforePurchases.join(", ")}
 - After purchases: ${learning.afterPurchases.join(", ")}
 

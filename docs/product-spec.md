@@ -106,12 +106,16 @@ Underwriter goals:
 ```json
 {
   "signalId": "sig-btc-funding-001",
-  "verifiedPnlUsdc": 0.1398,
+  "outcomePnlUsdc": 0.1398,
+  "verificationSource": "simulator",
   "signalCostUsdc": 0.012,
   "roiMultiple": 11.65,
   "verdict": "useful"
 }
 ```
+
+Real proof bundles add `verificationSource=plinth-linkage-review` plus Arc
+payment tx, review tx, review hash, and review URI.
 
 ## Agent buying policy
 
@@ -156,8 +160,8 @@ This avoids pretending every losing trade is fraud.
 3. Agent buys selected signals.
 4. Payment ledger records tiny USDC spend.
 5. Agent executes trades linked to signals.
-6. Underwriter recomputes PnL from fills.
-7. SignalBond attributes verified ROI back to provider.
+6. Demo recomputes PnL from fills; proof bundle links real receipts to Plinth.
+7. SignalBond attributes outcome ROI back to provider.
 8. Dashboard shows spend, revenue, ROI, and reputation.
 
 ## Scope for Lepton
@@ -174,7 +178,7 @@ Must ship:
 
 Should ship if time allows:
 
-- real Arc testnet payment receipts;
+- RPC-verified Arc testnet payment receipts;
 - x402-compatible payment authorization shape;
 - Plinth vault link and verifier link;
 - provider submission form;
@@ -187,4 +191,3 @@ Should not ship yet:
 - complex oracle governance;
 - anonymous public marketplace;
 - LLM-only black-box buying policy.
-

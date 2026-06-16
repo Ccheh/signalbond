@@ -1,5 +1,34 @@
 {
-  "weightedScore": 8,
+  "weightedScore": 7.6,
+  "evidenceWarnings": [
+    "No user-confirmed external providers yet; operator-demo rows do not count as traction.",
+    "Payment ledger has 3/10 target rows.",
+    "Arc receipts are real and RPC-verified, but they are operator-demo payments until external providers are confirmed."
+  ],
+  "ledgerEvidence": {
+    "providerHeaderOk": true,
+    "paymentHeaderOk": true,
+    "receiptsValid": true,
+    "amountsValid": true,
+    "providerRows": 3,
+    "externalProviderRows": 0,
+    "operatorProviderRows": 3,
+    "duplicateProviderHandles": 0,
+    "paymentRows": 3,
+    "simulatedPayments": 0,
+    "arcHashRows": 3,
+    "verifiedArcPayments": 3,
+    "verifiedExternalArcPayments": 0,
+    "operatorDemoPayments": 3,
+    "invalidPayments": 0,
+    "unverifiedArcPayments": 0,
+    "invalidAmounts": 0,
+    "missingProviders": 0,
+    "duplicatePaymentIds": 0,
+    "duplicateTxHashes": 0,
+    "readyForStandoutTraction": false,
+    "readyForGrandPrizeReceipts": false
+  },
   "sections": {
     "agenticSophistication": {
       "weight": 0.3,
@@ -33,7 +62,7 @@
     },
     "traction": {
       "weight": 0.3,
-      "score": 5,
+      "score": 2,
       "checks": [
         {
           "name": "Traction provider CSV schema is valid",
@@ -51,13 +80,13 @@
         {
           "name": "Payment ledger has 10+ events",
           "pass": false,
-          "note": "0/10 payment rows"
+          "note": "3/10 payment rows"
         }
       ]
     },
     "circleToolUsage": {
       "weight": 0.2,
-      "score": 7.5,
+      "score": 10,
       "checks": [
         {
           "name": "Uses Arc/USDC framing",
@@ -68,9 +97,9 @@
           "pass": true
         },
         {
-          "name": "Has real Arc testnet payment receipts",
-          "pass": false,
-          "note": "0/3 real tx hashes"
+          "name": "Has RPC-verified Arc testnet payment receipts",
+          "pass": true,
+          "note": "3/3 RPC-verified tx hashes"
         },
         {
           "name": "Anchors outcome verification in Plinth",
@@ -83,19 +112,19 @@
       "score": 10,
       "checks": [
         {
-          "name": "Connects paid inputs to verified PnL",
+          "name": "Connects paid inputs to outcome attribution",
           "pass": true
         },
         {
-          "name": "Scores providers by verified outcome",
+          "name": "Links a paid input to a Plinth proof bundle",
+          "pass": true
+        },
+        {
+          "name": "Scores providers by outcome ROI",
           "pass": true
         },
         {
           "name": "Combines creator monetization with machine buyers",
-          "pass": true
-        },
-        {
-          "name": "Documents honest limits",
           "pass": true
         }
       ]

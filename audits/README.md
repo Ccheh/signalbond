@@ -20,3 +20,7 @@ Each round should include:
 4. score after fix;
 5. remaining risk.
 
+## Rounds
+
+- `round-01.md` through `round-07.md`: product iteration, RFB fit, and code-quality hardening.
+- `round-08-real-receipts-proof.md`: real Arc receipt verification, buyer-wallet checks, pinned USDC, and Plinth linkage proof integrity.

@@ -268,8 +268,9 @@
         <h1>SignalBond</h1>
         <p class="lead">
           A paid alpha network for AI trading agents. Agents spend tiny
-          <strong>USDC</strong> payments on signals, data, and reviews. Plinth
-          verifies whether paid inputs produced measurable capital outcomes.
+          <strong>USDC</strong> payments on signals, data, and reviews. The
+          current proof links operator-demo Arc receipts to a Plinth review
+          anchor, then separates that from future external traction.
         </p>
         <div class="actions">
           <button id="run">Run demo</button>
@@ -300,7 +301,7 @@
           <div class="step"><b>2. Buy</b><p>Agent ranks signals by expected value after price and spends within budget.</p></div>
           <div class="step"><b>3. Execute</b><p>Agent trades with Plinth-managed capital, linking trades to bought signals.</p></div>
           <div class="step"><b>4. Verify</b><p>Underwriter recomputes PnL from trade receipts and fees.</p></div>
-          <div class="step"><b>5. Score</b><p>Provider reputation updates from verified ROI, not social claims.</p></div>
+          <div class="step"><b>5. Score</b><p>Provider reputation updates from outcome ROI, not social claims.</p></div>
         </div>
       </article>
 
@@ -318,13 +319,13 @@
 
       <article class="card span-5">
         <h2>Nanopayment ledger</h2>
-        <p class="sub">Current rows are x402-shaped simulator records. Real Arc testnet receipts are the next milestone.</p>
+        <p class="sub">The repo now includes 3 RPC-verified Arc testnet USDC receipts. Operator-demo receipts are separated from user-confirmed traction.</p>
         <table id="payments"></table>
       </article>
 
       <article class="card span-8">
-        <h2>Verified outcomes</h2>
-        <p class="sub">Plinth-style verification recomputes PnL from entry, exit, notional, and fees.</p>
+        <h2>Simulated outcomes</h2>
+        <p class="sub">The local demo recomputes PnL from entry, exit, notional, and fees. The proof bundle links real Arc receipts to Plinth review evidence.</p>
         <table id="outcomes"></table>
       </article>
 
@@ -335,7 +336,8 @@
           New product: SignalBond<br>
           New surface: paid alpha market<br>
           New agent loop: budgeted buying<br>
-          New metric: verified signal ROI<br>
+          New evidence: 3 Arc receipts<br>
+          Plinth review: 0x7dff...27d8<br>
           Next: recruit 3-5 providers
         </div>
       </article>
@@ -417,7 +419,7 @@
       document.getElementById("metrics").innerHTML = [
         ["Budget spent", money(spent)],
         ["Signals bought", bought],
-        ["Verified PnL", money(verified)],
+        ["Sim PnL", money(verified)],
         ["Budget left", money(remaining)]
       ].map(([label, value]) => `<div class="metric"><div class="metric-label">${label}</div><div class="metric-value">${value}</div></div>`).join("");
     }
@@ -450,7 +452,7 @@
 
     function renderOutcomes(items) {
       document.getElementById("outcomes").innerHTML = `
-        <tr><th>Signal</th><th>Trade</th><th>Verified PnL</th><th>ROI</th><th>Verdict</th></tr>
+        <tr><th>Signal</th><th>Trade</th><th>Sim PnL</th><th>ROI</th><th>Verdict</th></tr>
         ${items.map(item => {
           const verified = pnl(item);
           const roi = verified / item.priceUsdc;

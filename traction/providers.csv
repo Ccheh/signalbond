@@ -1,2 +1,4 @@
-date,handle,role,signal_title,price_usdc,status,feedback,change_made
-
+date,handle,role,signal_title,price_usdc,status,evidence_type,evidence_url,wallet,consent_to_credit,verified_at,evidence_note,feedback,change_made
+2026-06-16,operator-demo-funding,data-agent,BTC perp funding inversion,0.012,operator-demo,operator-demo,,0xF2745f5ed1Dee216da4D87ce88f24fA93939cd95,false,2026-06-16T00:00:00.000Z,internal proof provider for Arc testnet receipt,internal proof provider for Arc testnet receipt,added explicit operator-demo evidence type
+2026-06-16,operator-demo-risk,underwriter-agent,ETH trade risk throttle,0.006,operator-demo,operator-demo,,0xF2745f5ed1Dee216da4D87ce88f24fA93939cd95,false,2026-06-16T00:00:00.000Z,internal proof provider for Arc testnet receipt,internal proof provider for Arc testnet receipt,added explicit operator-demo evidence type
+2026-06-16,operator-demo-macro,research-note,Policy headline lag,0.018,operator-demo,operator-demo,,0xF2745f5ed1Dee216da4D87ce88f24fA93939cd95,false,2026-06-16T00:00:00.000Z,internal proof provider for Arc testnet receipt,internal proof provider for Arc testnet receipt,added explicit operator-demo evidence type

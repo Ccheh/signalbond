@@ -5,14 +5,14 @@
       "provider": "FundingFarmer",
       "priorScore": 74,
       "nextScore": 79.83,
-      "source": "verified ROI 11.652x on sig-btc-funding-001"
+      "source": "simulator ROI 11.652x on sig-btc-funding-001"
     },
     {
       "providerId": "macro-mira",
       "provider": "MacroMira",
       "priorScore": 68,
       "nextScore": 76,
-      "source": "verified ROI 138.667x on sig-polymarket-003"
+      "source": "simulator ROI 138.667x on sig-polymarket-003"
     }
   ],
   "before": {

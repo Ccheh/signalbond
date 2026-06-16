@@ -15,7 +15,7 @@ node demo/learning-loop.js
 ```
 
 The first implementation feeds `SignalBond` verification receipts into the
-RFB01 resource market. Providers with useful verified outcomes get higher
+RFB01 resource market. Providers with useful outcome evidence get higher
 scores in the next round.
 
 ## Why this matters for RFB01
@@ -32,4 +32,3 @@ With learning, the agent becomes economically adaptive:
 The current learning loop updates scores from a deterministic demo. The Lepton
 submission should replace or supplement this with external provider rows and
 real Arc testnet payment receipts.
-

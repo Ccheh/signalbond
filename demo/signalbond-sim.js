@@ -107,14 +107,15 @@ function tradeFromSignal(signal) {
     notionalUsdc: signal.notionalUsdc,
     feesUsdc: signal.feesUsdc,
     grossPnlUsdc: round(grossPnl),
-    verifiedPnlUsdc: round(netPnl)
+    outcomePnlUsdc: round(netPnl),
+    verificationSource: "simulator"
   };
 }
 
-function verdictFor(verifiedPnlUsdc, costUsdc) {
-  if (verifiedPnlUsdc > costUsdc * 5) return "useful";
-  if (verifiedPnlUsdc >= 0) return "neutral";
-  if (verifiedPnlUsdc < -costUsdc * 2) return "harmful";
+function verdictFor(outcomePnlUsdc, costUsdc) {
+  if (outcomePnlUsdc > costUsdc * 5) return "useful";
+  if (outcomePnlUsdc >= 0) return "neutral";
+  if (outcomePnlUsdc < -costUsdc * 2) return "harmful";
   return "inconclusive";
 }
 
@@ -135,8 +136,8 @@ export function runSimulation() {
     const signal = scenario.signals.find((s) => s.id === trade.signalId);
     const purchase = purchases.find((p) => p.signalId === trade.signalId);
     const provider = providerById(signal.providerId);
-    const roiMultiple = purchase.amountUsdc === 0 ? 0 : trade.verifiedPnlUsdc / purchase.amountUsdc;
-    const verdict = verdictFor(trade.verifiedPnlUsdc, purchase.amountUsdc);
+    const roiMultiple = purchase.amountUsdc === 0 ? 0 : trade.outcomePnlUsdc / purchase.amountUsdc;
+    const verdict = verdictFor(trade.outcomePnlUsdc, purchase.amountUsdc);
     const delta = reputationDelta(verdict, roiMultiple);
     const nextScore = Math.max(0, Math.min(100, provider.score + delta));
     const slashUsdc = verdict === "harmful" ? Math.min(signal.bondUsdc * 0.1, signal.bondUsdc) : 0;
@@ -146,7 +147,8 @@ export function runSimulation() {
       providerId: provider.id,
       provider: provider.displayName,
       signalCostUsdc: purchase.amountUsdc,
-      verifiedPnlUsdc: trade.verifiedPnlUsdc,
+      outcomePnlUsdc: trade.outcomePnlUsdc,
+      verificationSource: trade.verificationSource,
       roiMultiple: round(roiMultiple, 3),
       verdict,
       priorProviderScore: provider.score,
@@ -171,7 +173,8 @@ export function runSimulation() {
     budgetUsdc: scenario.agent.dailyBudgetUsdc,
     budgetSpentUsdc: round(purchases.reduce((sum, p) => sum + p.amountUsdc, 0)),
     remainingBudgetUsdc: remainingBudget,
-    verifiedPnlUsdc: round(trades.reduce((sum, t) => sum + t.verifiedPnlUsdc, 0)),
+    outcomePnlUsdc: round(trades.reduce((sum, t) => sum + t.outcomePnlUsdc, 0)),
+    verificationSource: "simulator",
     providerRevenueUsdc: round([...providerRevenue.values()].reduce((sum, value) => sum + value, 0))
   };
 
@@ -205,10 +208,10 @@ function printHuman(result) {
     console.log(`- ${payment.id}: ${result.agent.id} paid ${provider.displayName} $${payment.amountUsdc}`);
   }
   console.log("");
-  console.log("Verified outcomes:");
+  console.log("Simulated outcomes:");
   for (const receipt of result.verifications) {
     console.log(
-      `- ${receipt.provider}: PnL $${receipt.verifiedPnlUsdc}, ` +
+      `- ${receipt.provider}: PnL $${receipt.outcomePnlUsdc}, ` +
         `ROI ${receipt.roiMultiple}x, verdict ${receipt.verdict}, ` +
         `score ${receipt.priorProviderScore} -> ${receipt.nextProviderScore}`
     );

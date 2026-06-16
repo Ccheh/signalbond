@@ -13,10 +13,13 @@
     "scorecard:json": "node demo/scorecard.js --json",
     "learning": "node demo/learning-loop.js",
     "learning:json": "node demo/learning-loop.js --json",
+    "proof:post": "node demo/post-plinth-linkage-review.js",
     "ledger:add": "node demo/add-traction.js",
+    "ledger:pay": "node demo/send-arc-payment.js",
+    "ledger:verify-receipts": "node demo/verify-arc-receipts.js",
     "ledger:validate": "node demo/validate-ledgers.js",
     "artifacts": "node demo/export-artifacts.js",
-    "test": "node demo/signalbond-sim.test.js && node demo/rfb01-autonomous-buyer.test.js && node demo/learning-loop.test.js && node demo/ledger-validation.test.js"
+    "test": "node demo/signalbond-sim.test.js && node demo/rfb01-autonomous-buyer.test.js && node demo/learning-loop.test.js && node demo/ledger-validation.test.js && node demo/proof-bundle.test.js && node demo/public-materials-lint.test.js"
   },
   "keywords": [
     "arc",
