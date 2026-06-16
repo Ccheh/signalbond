@@ -1,0 +1,142 @@
+{
+  "task": {
+    "id": "task-btc-rebalance-2026-06-16",
+    "description": "Decide whether the Plinth BTC vault should rebalance in the next hour.",
+    "capitalAtRiskUsdc": 1000,
+    "dailyBudgetUsdc": 0.05,
+    "minProviderScore": 55,
+    "maxSinglePurchaseUsdc": 0.025,
+    "requiredUtility": 1.2
+  },
+  "providers": [
+    {
+      "id": "funding-farmer",
+      "displayName": "FundingFarmer",
+      "score": 74,
+      "specialty": "perp funding"
+    },
+    {
+      "id": "depthscope",
+      "displayName": "DepthScope",
+      "score": 69,
+      "specialty": "order book depth"
+    },
+    {
+      "id": "backtest-lab",
+      "displayName": "BacktestLab",
+      "score": 82,
+      "specialty": "compute"
+    },
+    {
+      "id": "hype-siren",
+      "displayName": "HypeSiren",
+      "score": 43,
+      "specialty": "social sentiment"
+    },
+    {
+      "id": "cheap-funding",
+      "displayName": "CheapFunding",
+      "score": 58,
+      "specialty": "perp funding"
+    },
+    {
+      "id": "macro-mira",
+      "displayName": "MacroMira",
+      "score": 68,
+      "specialty": "macro research"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-funding-fast",
+      "providerId": "funding-farmer",
+      "resourceType": "data-api",
+      "title": "Real-time BTC perp funding inversion feed",
+      "priceUsdc": 0.004,
+      "confidence": 0.74,
+      "expectedEdgeBps": 10,
+      "latencyMs": 420,
+      "freshnessSec": 15,
+      "cacheKey": "btc-funding-now",
+      "cacheTtlSec": 180
+    },
+    {
+      "id": "res-depth-map",
+      "providerId": "depthscope",
+      "resourceType": "data-api",
+      "title": "BTC order-book bid/ask depth snapshot",
+      "priceUsdc": 0.009,
+      "confidence": 0.67,
+      "expectedEdgeBps": 12,
+      "latencyMs": 600,
+      "freshnessSec": 20,
+      "cacheKey": "btc-depth-now",
+      "cacheTtlSec": 90
+    },
+    {
+      "id": "res-backtest-compute",
+      "providerId": "backtest-lab",
+      "resourceType": "compute",
+      "title": "One-minute parameter backtest for funding squeeze strategy",
+      "priceUsdc": 0.017,
+      "confidence": 0.8,
+      "expectedEdgeBps": 16,
+      "latencyMs": 2200,
+      "freshnessSec": 0,
+      "cacheKey": "btc-squeeze-backtest-v3",
+      "cacheTtlSec": 3600
+    },
+    {
+      "id": "res-social-noise",
+      "providerId": "hype-siren",
+      "resourceType": "social-feed",
+      "title": "Influencer bullish burst",
+      "priceUsdc": 0.008,
+      "confidence": 0.32,
+      "expectedEdgeBps": 7,
+      "latencyMs": 500,
+      "freshnessSec": 45,
+      "cacheKey": "btc-social-now",
+      "cacheTtlSec": 120
+    },
+    {
+      "id": "res-funding-cheap-duplicate",
+      "providerId": "cheap-funding",
+      "resourceType": "data-api",
+      "title": "Discount BTC funding feed, delayed",
+      "priceUsdc": 0.002,
+      "confidence": 0.45,
+      "expectedEdgeBps": 7,
+      "latencyMs": 1800,
+      "freshnessSec": 240,
+      "cacheKey": "btc-funding-now",
+      "cacheTtlSec": 180
+    },
+    {
+      "id": "res-depth-cheap-duplicate",
+      "providerId": "cheap-funding",
+      "resourceType": "data-api",
+      "title": "Discount BTC depth feed, delayed",
+      "priceUsdc": 0.003,
+      "confidence": 0.4,
+      "expectedEdgeBps": 8,
+      "latencyMs": 1400,
+      "freshnessSec": 180,
+      "cacheKey": "btc-depth-now",
+      "cacheTtlSec": 90
+    },
+    {
+      "id": "res-macro-note",
+      "providerId": "macro-mira",
+      "resourceType": "research-note",
+      "title": "Macro catalyst note: why BTC beta may lag the policy headline",
+      "priceUsdc": 0.023,
+      "confidence": 0.58,
+      "expectedEdgeBps": 15,
+      "latencyMs": 900,
+      "freshnessSec": 900,
+      "cacheKey": "btc-policy-note",
+      "cacheTtlSec": 7200
+    }
+  ]
+}

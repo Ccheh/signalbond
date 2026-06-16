@@ -1,0 +1,126 @@
+{
+  "weightedScore": 8,
+  "sections": {
+    "agenticSophistication": {
+      "weight": 0.3,
+      "score": 10,
+      "checks": [
+        {
+          "name": "RFB01 discovers multiple resources",
+          "pass": true
+        },
+        {
+          "name": "RFB01 makes selective purchases",
+          "pass": true
+        },
+        {
+          "name": "RFB01 rejects low-quality provider",
+          "pass": true
+        },
+        {
+          "name": "RFB01 handles cache duplicates",
+          "pass": true
+        },
+        {
+          "name": "RFB01 enforces budget",
+          "pass": true
+        },
+        {
+          "name": "SignalBond updates provider outcomes",
+          "pass": true
+        }
+      ]
+    },
+    "traction": {
+      "weight": 0.3,
+      "score": 5,
+      "checks": [
+        {
+          "name": "Traction provider CSV schema is valid",
+          "pass": true
+        },
+        {
+          "name": "External providers recruited",
+          "pass": false,
+          "note": "0/3 external provider rows"
+        },
+        {
+          "name": "Outreach playbook exists",
+          "pass": true
+        },
+        {
+          "name": "Payment ledger has 10+ events",
+          "pass": false,
+          "note": "0/10 payment rows"
+        }
+      ]
+    },
+    "circleToolUsage": {
+      "weight": 0.2,
+      "score": 7.5,
+      "checks": [
+        {
+          "name": "Uses Arc/USDC framing",
+          "pass": true
+        },
+        {
+          "name": "Uses x402-shaped payment records",
+          "pass": true
+        },
+        {
+          "name": "Has real Arc testnet payment receipts",
+          "pass": false,
+          "note": "0/3 real tx hashes"
+        },
+        {
+          "name": "Anchors outcome verification in Plinth",
+          "pass": true
+        }
+      ]
+    },
+    "innovation": {
+      "weight": 0.2,
+      "score": 10,
+      "checks": [
+        {
+          "name": "Connects paid inputs to verified PnL",
+          "pass": true
+        },
+        {
+          "name": "Scores providers by verified outcome",
+          "pass": true
+        },
+        {
+          "name": "Combines creator monetization with machine buyers",
+          "pass": true
+        },
+        {
+          "name": "Documents honest limits",
+          "pass": true
+        }
+      ]
+    },
+    "codeQuality": {
+      "weight": 0,
+      "score": 10,
+      "checks": [
+        {
+          "name": "Main simulator produces deterministic totals",
+          "pass": true
+        },
+        {
+          "name": "RFB01 simulator produces deterministic totals",
+          "pass": true
+        },
+        {
+          "name": "No runtime dependencies",
+          "pass": true
+        },
+        {
+          "name": "Tests exist for both demos",
+          "pass": true
+        }
+      ]
+    }
+  }
+}

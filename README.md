@@ -1,0 +1,129 @@
+# SignalBond
+
+> A paid alpha network for AI trading agents, powered by Plinth.
+
+SignalBond is the Lepton-era product layer on top of Plinth. Plinth gives an
+AI trading agent a non-custodial USDC vault and verifiable PnL. SignalBond adds
+the missing market around it: agents can autonomously buy tiny paid signals,
+research, data, or underwriter reviews; execute with vault capital; then verify
+whether the paid input actually helped.
+
+## Current evidence level
+
+This repository currently ships a deterministic simulator, an RFB 01
+autonomous-buyer demo, ledger validation, and generated judge artifacts.
+Payment rows are explicitly marked as `simulated` until real Arc testnet
+transaction hashes are added to `traction/payments.csv`.
+
+Do not read `x402-shaped` records as production Gateway settlement. The Lepton
+goal is to upgrade at least 3 payment records into real Arc testnet receipts
+before submission.
+
+The thesis is simple:
+
+1. Creators and analysts should be paid per useful insight, not only by monthly
+   subscriptions.
+2. AI agents are the first natural buyers of sub-cent and cent-level paid
+   information, because they can evaluate many sources continuously.
+3. A paid signal is only worth trusting if its outcome is measurable.
+4. Plinth already verifies capital outcomes, so it can turn paid alpha into an
+   accountable market.
+
+## Lepton fit
+
+SignalBond is designed specifically for the Lepton Agents Hackathon brief:
+
+| Lepton RFB | SignalBond fit |
+| --- | --- |
+| RFB 01 - Autonomous Paying Agents | A trading agent chooses which paid signals, APIs, and data streams are worth buying under a budget. |
+| RFB 02 - Selling Agent Services via Nanopayments | Analysts, data agents, and underwriters sell research or verification per call. |
+| RFB 03 - Agent-to-Agent Nanopayment Networks | Trading agents, research agents, data agents, and verifier agents transact with each other. |
+| RFB 04 - Streaming and Continuous Payments | Real-time feeds can be priced per update or per second in the same budget engine. |
+| RFB 05 - Nanopayment Infrastructure and Tooling | The ledger and ROI dashboard make agent spend and earnings inspectable. |
+| RFB 06 - Creator and Publisher Monetization | Independent analysts can monetize a single signal or research note without subscriptions. |
+
+Lepton says returning Agora projects are welcome, but only progress after
+June 15 counts. SignalBond treats Plinth as the post-Agora base layer and
+ships a new product surface: a paid signal market with outcome attribution.
+
+## What changed from Plinth
+
+Plinth answered:
+
+> Can an AI trading agent manage outside USDC without becoming a custodian, and
+> can its PnL be independently verified?
+
+SignalBond answers:
+
+> Can an AI trading agent autonomously buy paid information, route budget to the
+> best providers, and prove which paid signals produced real capital outcomes?
+
+That is a bigger product. Plinth is infrastructure. SignalBond is a market.
+
+## Demo
+
+The first demo is intentionally dependency-free and auditable:
+
+```bash
+cd path\to\arc\signalbond
+npm test
+npm run scorecard
+npm run ledger:validate
+npm run artifacts
+node demo/signalbond-sim.js
+```
+
+It runs this loop:
+
+1. Load a set of paid alpha providers and signal offers.
+2. Let the AI trading agent rank signals by expected value after price.
+3. Spend a tiny USDC budget on selected signals.
+4. Simulate trades linked to those purchased signals.
+5. Recompute PnL from fills, like a Plinth underwriter.
+6. Attribute verified ROI back to each signal provider.
+7. Update provider reputation and bond outcomes.
+
+RFB 01 has its own stricter demo because it is the hardest part of the brief:
+
+```bash
+node demo/rfb01-autonomous-buyer.js
+```
+
+That demo shows an agent discovering paid resources, ranking them by expected
+value after price, avoiding duplicated cached data, respecting a daily budget,
+and paying only for resources that clear the policy.
+
+The web demo is static and can be opened directly:
+
+```text
+path\to\arc\signalbond\web\index.html
+```
+
+## Product north star
+
+The best version of SignalBond is not a generic signal marketplace. It is an
+accountable alpha economy for machines:
+
+- Agents buy information because it has measurable expected value.
+- Providers earn because their work changes capital outcomes.
+- Bad signals lose reputation or bonded capital.
+- Users can distinguish simulator spend from real Arc testnet receipts, then
+  inspect provider revenue and verified PnL.
+
+## Hackathon definition of done
+
+For Lepton, the submission should prove all four judging categories:
+
+| Category | Target proof |
+| --- | --- |
+| Agentic sophistication | Agent autonomously selects paid signals under a budget and refuses bad EV purchases. |
+| Traction | At least 3-5 real humans or teams publish signals, buy signals, or review the demo after June 15. |
+| Circle tool usage | Arc USDC, x402/Nanopayments-shaped payment records, Plinth vault/verifier, public GitHub. |
+| Innovation | Outcome-attributed paid alpha: not just pay-per-call, but pay-per-call with verified capital impact. |
+
+## Short pitch
+
+SignalBond is a paid alpha network for AI trading agents. Agents spend tiny
+USDC payments on research, data, and underwriter reviews; Plinth verifies the
+resulting PnL; and every provider gets an onchain-style ROI record. It turns
+creator monetization into accountable machine commerce.

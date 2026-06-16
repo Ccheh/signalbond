@@ -1,0 +1,31 @@
+{
+  "name": "signalbond",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Paid alpha network for AI trading agents, powered by Plinth.",
+  "type": "module",
+  "scripts": {
+    "demo": "node demo/signalbond-sim.js",
+    "demo:json": "node demo/signalbond-sim.js --json",
+    "rfb01": "node demo/rfb01-autonomous-buyer.js",
+    "rfb01:json": "node demo/rfb01-autonomous-buyer.js --json",
+    "scorecard": "node demo/scorecard.js",
+    "scorecard:json": "node demo/scorecard.js --json",
+    "learning": "node demo/learning-loop.js",
+    "learning:json": "node demo/learning-loop.js --json",
+    "ledger:add": "node demo/add-traction.js",
+    "ledger:validate": "node demo/validate-ledgers.js",
+    "artifacts": "node demo/export-artifacts.js",
+    "test": "node demo/signalbond-sim.test.js && node demo/rfb01-autonomous-buyer.test.js && node demo/learning-loop.test.js && node demo/ledger-validation.test.js"
+  },
+  "keywords": [
+    "arc",
+    "circle",
+    "lepton",
+    "nanopayments",
+    "ai-agents",
+    "plinth",
+    "paid-alpha"
+  ],
+  "license": "MIT"
+}

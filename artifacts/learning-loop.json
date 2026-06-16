@@ -1,0 +1,56 @@
+{
+  "changedProviders": [
+    {
+      "providerId": "funding-farmer",
+      "provider": "FundingFarmer",
+      "priorScore": 74,
+      "nextScore": 79.83,
+      "source": "verified ROI 11.652x on sig-btc-funding-001"
+    },
+    {
+      "providerId": "macro-mira",
+      "provider": "MacroMira",
+      "priorScore": 68,
+      "nextScore": 76,
+      "source": "verified ROI 138.667x on sig-polymarket-003"
+    }
+  ],
+  "before": {
+    "resourcesDiscovered": 7,
+    "candidatesAfterPolicy": 6,
+    "resourcesBought": 4,
+    "resourcesSkipped": 3,
+    "budgetUsdc": 0.05,
+    "budgetSpentUsdc": 0.047,
+    "remainingBudgetUsdc": 0.003,
+    "averagePaymentUsdc": 0.01175,
+    "accumulatedNetUtilityUsdc": 2.29598,
+    "selectionMethod": "cache-aware budget optimizer",
+    "taskCompleted": true
+  },
+  "after": {
+    "resourcesDiscovered": 7,
+    "candidatesAfterPolicy": 6,
+    "resourcesBought": 4,
+    "resourcesSkipped": 3,
+    "budgetUsdc": 0.05,
+    "budgetSpentUsdc": 0.047,
+    "remainingBudgetUsdc": 0.003,
+    "averagePaymentUsdc": 0.01175,
+    "accumulatedNetUtilityUsdc": 2.408722,
+    "selectionMethod": "cache-aware budget optimizer",
+    "taskCompleted": true
+  },
+  "beforePurchases": [
+    "res-backtest-compute",
+    "res-macro-note",
+    "res-funding-fast",
+    "res-depth-cheap-duplicate"
+  ],
+  "afterPurchases": [
+    "res-backtest-compute",
+    "res-macro-note",
+    "res-funding-fast",
+    "res-depth-cheap-duplicate"
+  ]
+}

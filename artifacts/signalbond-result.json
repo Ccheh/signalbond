@@ -1,0 +1,190 @@
+{
+  "runId": "lepton-post-june-15-demo-001",
+  "agent": {
+    "id": "plinth-agent-5",
+    "displayName": "Plinth BTC Vault Agent",
+    "vaultId": "0xefb495a0...",
+    "dailyBudgetUsdc": 0.05,
+    "capitalAtRiskUsdc": 1000,
+    "minProviderScore": 55
+  },
+  "evaluated": [
+    {
+      "signalId": "sig-btc-funding-001",
+      "providerId": "funding-farmer",
+      "provider": "FundingFarmer",
+      "title": "BTC perp funding inversion",
+      "priceUsdc": 0.012,
+      "providerScore": 74,
+      "confidence": 0.72,
+      "expectedEdgeBps": 18,
+      "grossExpectedUsdc": 1.296,
+      "netExpectedUsdc": 1.284,
+      "decision": "buy",
+      "reason": "positive EV within budget and provider threshold"
+    },
+    {
+      "signalId": "sig-eth-risk-002",
+      "providerId": "risk-lens",
+      "provider": "RiskLens",
+      "title": "ETH trade risk throttle",
+      "priceUsdc": 0.006,
+      "providerScore": 81,
+      "confidence": 0.8,
+      "expectedEdgeBps": 9,
+      "grossExpectedUsdc": 0.72,
+      "netExpectedUsdc": 0.714,
+      "decision": "buy",
+      "reason": "positive EV within budget and provider threshold"
+    },
+    {
+      "signalId": "sig-polymarket-003",
+      "providerId": "macro-mira",
+      "provider": "MacroMira",
+      "title": "Policy headline lag in prediction market",
+      "priceUsdc": 0.018,
+      "providerScore": 68,
+      "confidence": 0.61,
+      "expectedEdgeBps": 16,
+      "grossExpectedUsdc": 0.976,
+      "netExpectedUsdc": 0.958,
+      "decision": "buy",
+      "reason": "positive EV within budget and provider threshold"
+    },
+    {
+      "signalId": "sig-social-004",
+      "providerId": "hype-siren",
+      "provider": "HypeSiren",
+      "title": "Influencer bullish burst",
+      "priceUsdc": 0.02,
+      "providerScore": 43,
+      "confidence": 0.38,
+      "expectedEdgeBps": 8,
+      "grossExpectedUsdc": 0.304,
+      "netExpectedUsdc": 0.284,
+      "decision": "skip",
+      "reason": "provider score below threshold"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "pay-001",
+      "agentId": "plinth-agent-5",
+      "signalId": "sig-btc-funding-001",
+      "providerId": "funding-farmer",
+      "amountUsdc": 0.012,
+      "rail": "x402-shaped-nanopayment",
+      "memo": "unlock:sig-btc-funding-001"
+    },
+    {
+      "id": "pay-002",
+      "agentId": "plinth-agent-5",
+      "signalId": "sig-polymarket-003",
+      "providerId": "macro-mira",
+      "amountUsdc": 0.018,
+      "rail": "x402-shaped-nanopayment",
+      "memo": "unlock:sig-polymarket-003"
+    },
+    {
+      "id": "pay-003",
+      "agentId": "plinth-agent-5",
+      "signalId": "sig-eth-risk-002",
+      "providerId": "risk-lens",
+      "amountUsdc": 0.006,
+      "rail": "x402-shaped-nanopayment",
+      "memo": "unlock:sig-eth-risk-002"
+    }
+  ],
+  "skipped": [
+    {
+      "signalId": "sig-social-004",
+      "reason": "provider score below threshold"
+    }
+  ],
+  "trades": [
+    {
+      "id": "trade-sig-btc-funding-001",
+      "signalId": "sig-btc-funding-001",
+      "side": "long",
+      "entry": 66500,
+      "exit": 66642,
+      "notionalUsdc": 80,
+      "feesUsdc": 0.031,
+      "grossPnlUsdc": 0.170827,
+      "verifiedPnlUsdc": 0.139827
+    },
+    {
+      "id": "trade-sig-eth-risk-002",
+      "signalId": "sig-eth-risk-002",
+      "side": "short",
+      "entry": 3580,
+      "exit": 3567,
+      "notionalUsdc": 45,
+      "feesUsdc": 0.012,
+      "grossPnlUsdc": 0.163408,
+      "verifiedPnlUsdc": 0.151408
+    },
+    {
+      "id": "trade-sig-polymarket-003",
+      "signalId": "sig-polymarket-003",
+      "side": "long",
+      "entry": 0.42,
+      "exit": 0.455,
+      "notionalUsdc": 30,
+      "feesUsdc": 0.004,
+      "grossPnlUsdc": 2.5,
+      "verifiedPnlUsdc": 2.496
+    }
+  ],
+  "verifications": [
+    {
+      "signalId": "sig-btc-funding-001",
+      "providerId": "funding-farmer",
+      "provider": "FundingFarmer",
+      "signalCostUsdc": 0.012,
+      "verifiedPnlUsdc": 0.139827,
+      "roiMultiple": 11.652,
+      "verdict": "useful",
+      "priorProviderScore": 74,
+      "nextProviderScore": 79.83,
+      "bondUsdc": 0.25,
+      "slashUsdc": 0
+    },
+    {
+      "signalId": "sig-eth-risk-002",
+      "providerId": "risk-lens",
+      "provider": "RiskLens",
+      "signalCostUsdc": 0.006,
+      "verifiedPnlUsdc": 0.151408,
+      "roiMultiple": 25.235,
+      "verdict": "useful",
+      "priorProviderScore": 81,
+      "nextProviderScore": 89,
+      "bondUsdc": 0.18,
+      "slashUsdc": 0
+    },
+    {
+      "signalId": "sig-polymarket-003",
+      "providerId": "macro-mira",
+      "provider": "MacroMira",
+      "signalCostUsdc": 0.018,
+      "verifiedPnlUsdc": 2.496,
+      "roiMultiple": 138.667,
+      "verdict": "useful",
+      "priorProviderScore": 68,
+      "nextProviderScore": 76,
+      "bondUsdc": 0.35,
+      "slashUsdc": 0
+    }
+  ],
+  "totals": {
+    "signalOffers": 4,
+    "signalsBought": 3,
+    "signalsSkipped": 1,
+    "budgetUsdc": 0.05,
+    "budgetSpentUsdc": 0.036,
+    "remainingBudgetUsdc": 0.014,
+    "verifiedPnlUsdc": 2.787235,
+    "providerRevenueUsdc": 0.036
+  }
+}

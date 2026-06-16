@@ -1,0 +1,108 @@
+{
+  "runId": "lepton-post-june-15-demo-001",
+  "agent": {
+    "id": "plinth-agent-5",
+    "displayName": "Plinth BTC Vault Agent",
+    "vaultId": "0xefb495a0...",
+    "dailyBudgetUsdc": 0.05,
+    "capitalAtRiskUsdc": 1000,
+    "minProviderScore": 55
+  },
+  "providers": [
+    {
+      "id": "funding-farmer",
+      "displayName": "FundingFarmer",
+      "kind": "data-agent",
+      "score": 74,
+      "wallet": "0xFUND...0001"
+    },
+    {
+      "id": "macro-mira",
+      "displayName": "MacroMira",
+      "kind": "human-analyst",
+      "score": 68,
+      "wallet": "0xMIRA...0002"
+    },
+    {
+      "id": "risk-lens",
+      "displayName": "RiskLens",
+      "kind": "underwriter-agent",
+      "score": 81,
+      "wallet": "0xRISK...0003"
+    },
+    {
+      "id": "hype-siren",
+      "displayName": "HypeSiren",
+      "kind": "social-signal",
+      "score": 43,
+      "wallet": "0xHYPE...0004"
+    }
+  ],
+  "signals": [
+    {
+      "id": "sig-btc-funding-001",
+      "providerId": "funding-farmer",
+      "sourceType": "feed",
+      "title": "BTC perp funding inversion",
+      "summary": "Funding flipped negative while spot bid depth held. Short squeeze risk is elevated for the next hour.",
+      "priceUsdc": 0.012,
+      "bondUsdc": 0.25,
+      "confidence": 0.72,
+      "expectedEdgeBps": 18,
+      "side": "long",
+      "entry": 66500,
+      "exit": 66642,
+      "notionalUsdc": 80,
+      "feesUsdc": 0.031
+    },
+    {
+      "id": "sig-eth-risk-002",
+      "providerId": "risk-lens",
+      "sourceType": "underwriter",
+      "title": "ETH trade risk throttle",
+      "summary": "Volatility expansion makes the planned ETH leg too expensive. Reduce size and avoid compounding exposure.",
+      "priceUsdc": 0.006,
+      "bondUsdc": 0.18,
+      "confidence": 0.8,
+      "expectedEdgeBps": 9,
+      "side": "short",
+      "entry": 3580,
+      "exit": 3567,
+      "notionalUsdc": 45,
+      "feesUsdc": 0.012
+    },
+    {
+      "id": "sig-polymarket-003",
+      "providerId": "macro-mira",
+      "sourceType": "research-note",
+      "title": "Policy headline lag in prediction market",
+      "summary": "A policy headline is priced into BTC perps faster than the linked prediction market. Expect delayed repricing.",
+      "priceUsdc": 0.018,
+      "bondUsdc": 0.35,
+      "confidence": 0.61,
+      "expectedEdgeBps": 16,
+      "side": "long",
+      "entry": 0.42,
+      "exit": 0.455,
+      "notionalUsdc": 30,
+      "feesUsdc": 0.004
+    },
+    {
+      "id": "sig-social-004",
+      "providerId": "hype-siren",
+      "sourceType": "social-feed",
+      "title": "Influencer bullish burst",
+      "summary": "Several accounts are suddenly bullish. No venue confirmation yet.",
+      "priceUsdc": 0.02,
+      "bondUsdc": 0.02,
+      "confidence": 0.38,
+      "expectedEdgeBps": 8,
+      "side": "long",
+      "entry": 66500,
+      "exit": 66470,
+      "notionalUsdc": 50,
+      "feesUsdc": 0.02
+    }
+  ]
+}
+

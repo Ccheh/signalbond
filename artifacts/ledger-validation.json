@@ -1,0 +1,15 @@
+{
+  "providerHeaderOk": true,
+  "paymentHeaderOk": true,
+  "receiptsValid": true,
+  "amountsValid": true,
+  "providerRows": 0,
+  "externalProviderRows": 0,
+  "paymentRows": 0,
+  "simulatedPayments": 0,
+  "realPayments": 0,
+  "invalidPayments": 0,
+  "invalidAmounts": 0,
+  "readyForStandoutTraction": false,
+  "readyForGrandPrizeReceipts": false
+}
